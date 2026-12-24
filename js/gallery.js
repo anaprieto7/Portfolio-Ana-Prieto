@@ -30,6 +30,10 @@
       color: "#f0508c", width: 5.5, tall: 3.4,
       screens: [["wemalo-wms", 1440 / 1012, 3.3, 0, 0, 0, 0], ["wemalo-wms-2", 1200 / 909, 2.7, -2.6, 0.9, -2, 0.35]],
     },
+    "ai-recovery": {
+      color: "#8a5cff", width: 5.7, tall: 3.9,
+      screens: [["recovery", 1600 / 1000, 3, 0, 0, 0, 0], ["recovery-2", 1100 / 729, 2.3, -1.1, 1.45, -2.2, 0.2], ["recovery-3", 780 / 1177, 3, 2.7, 0.3, -1.7, -0.32]],
+    },
     ana: { color: "#e79a72", width: 2.6, tall: 4.4, screens: [["ana", 723 / 1247, 4.3, 0, 0.2, 0, 0]] },
   };
 
@@ -123,7 +127,7 @@
     floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR;
 
     const specks = [];
-    for (let i = 0; i < 700; i++) specks.push((Math.random() - 0.5) * 26, Math.random() * 9 + FLOOR, 8 - Math.random() * 74);
+    for (let i = 0; i < 700; i++) specks.push((Math.random() - 0.5) * 26, Math.random() * 9 + FLOOR, 8 - Math.random() * 86);
     const dust = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ map: glowMap, size: 0.07, transparent: true, opacity: 0.8, depthWrite: false }));
     dust.geometry.setAttribute("position", new THREE.Float32BufferAttribute(specks, 3));
 
@@ -184,10 +188,11 @@
 
   /* ---------- Home ---------- */
   async function home(canvas) {
-    const { renderer, scene, camera, stations, floor, dust } = await createGallery(canvas, ["retoure24", "handheld", "wemalo-dashboard", "wemalo-wms", "ana"]);
+    const { renderer, scene, camera, stations, floor, dust } = await createGallery(canvas, ["retoure24", "handheld", "wemalo-dashboard", "wemalo-wms", "ai-recovery", "ana"]);
     const sections = [...document.querySelectorAll("[data-stop]")], words = sections.map((s) => s.firstElementChild);
     const backdrop = document.querySelector(".backdrop");
-    const tints = ["#3d4c5c", "#a83a10", "#66750b", "#1c3fae", "#a02a5b", "#96573a", "#33424f"].map((c) => new THREE.Color(c));
+    const tints = ["#3d4c5c", "#a83a10", "#66750b", "#1c3fae", "#a02a5b", "#4b2bb3", "#96573a", "#33424f"].map((c) => new THREE.Color(c));
+    const last = stations.length; // Ana. The contact section comes after.
     const turns = stations.map((_, i) => (i % 2 ? 0.3 : -0.3));
     stations.forEach((s, i) => {
       s.group.position.set(i % 2 ? -3.4 : 3.4, 0, -i * 12 - 4);
@@ -217,7 +222,7 @@
           l: [group.position.x, 0.1, group.position.z], x: view.x, y: view.y,
         });
       });
-      stops.push({ p: [0, 2.6, -56], l: [0, 0.2, -20], x: narrow ? 0 : 0.2, y: narrow ? 0.24 : 0.06 });
+      stops.push({ p: [0, 2.6, -12 * last + 4], l: [0, 0.2, -12 * last + 40], x: narrow ? 0.06 : 0.27, y: narrow ? 0.24 : 0.06 });
     };
     await document.fonts?.ready;
     resize(); addEventListener("resize", resize);
@@ -245,14 +250,14 @@
       backdrop.style.setProperty("--glow", `#${tint.copy(tints[i]).lerp(tints[i + 1], f).getHexString()}`);
       words.forEach((w, k) => { w.style.opacity = 1 - smooth((Math.abs(P - k) - 0.28) / 0.24); });
 
-      const start = 1 - smooth((P - 0.4) / 0.35), end = smooth((P - 5.45) / 0.4), lookingBack = P > 5.5;
+      const start = 1 - smooth((P - 0.4) / 0.35), end = smooth((P - last - 0.45) / 0.4), lookingBack = P > last + 0.5;
       scene.fog.near = 12 + end * 14; scene.fog.far = 40 + end * 40;
       floor.position.z = camera.position.z + (lookingBack ? 28 : -28); floor.rotation.z = lookingBack ? Math.PI : 0;
       stations.forEach((s, k) => {
         // Only the project we are at stays lit. All of them show at the start and at the end.
-        const visible = Math.max(1 - smooth((Math.abs(P - k - 1) - 0.4) / 0.35), start, k < 4 ? end : 0);
+        const visible = Math.max(1 - smooth((Math.abs(P - k - 1) - 0.4) / 0.35), start, k < last - 1 ? end : 0);
         // On the last stop we look back, so the screens turn to face us.
-        hover(s, k, time, visible, turns[k] + smooth((P - 5.1) / 0.7) * Math.PI);
+        hover(s, k, time, visible, turns[k] + smooth((P - last - 0.1) / 0.7) * Math.PI);
       });
       dust.position.y = Math.sin(time * 0.15) * 0.4;
       renderer.render(scene, camera);

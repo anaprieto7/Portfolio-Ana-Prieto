@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI-assisted production recovery · Ana Prieto</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta
+    name="description"
+    content="Case study: Concept for a human-AI assistant that helps factory supervisors recover from a machine failure. Final project, Designing Human-AI Systems, Cambridge."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI-assisted production recovery" />
+  <meta property="og:description" content="Concept for a human-AI assistant that helps factory supervisors recover from a machine failure. Final project, Designing Human-AI Systems, Cambridge." />
+  <meta property="og:url" content="https://ana-prieto-portfolio.netlify.app/ai-recovery.html" />
+  <meta property="og:image" content="https://ana-prieto-portfolio.netlify.app/assets/social/ai-recovery.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
+  <meta name="theme-color" content="#07090c" />
+  <link rel="stylesheet" href="css/case-study.css" />
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/case-theme.css" />
+  <script>
+    // The 3D scene needs WebGL and is skipped with reduced motion. Still images take its place.
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("scene");
+    } catch (e) {}
+  </script>
+  <script src="js/vendor/three-0.159.min.js" defer></script>
+  <script src="js/gallery.js" defer></script>
+</head>
+<body data-case="ai-recovery">
+  <!-- HEADER -->
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="index.html#top">Ana Prieto</a>
+    <nav aria-label="Main">
+      <a href="index.html#case-studies">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="case-hero-banner">
+      <canvas data-gallery="ai-recovery" aria-hidden="true"></canvas>
+
+      <div class="container case-hero-layout">
+        <div class="case-hero-main">
+          <a href="index.html#case-studies" class="btn-ghost">Go to Projects</a>
+          <h1 class="case-hero-title">AI-Assisted Production Recovery</h1>
+          <p class="case-hero-subtitle">
+            When a machine fails, a supervisor must quickly find a replacement and people qualified to run it.
+            I designed the concept of an assistant that proposes explained options and leaves the decision to them.
+          </p>
+          <div class="case-hero-tags">
+            <span>Human-AI interaction</span>
+            <span>Human in the loop</span>
+            <span>Levels of automation</span>
+            <span>Risk analysis</span>
+            <span>V&amp;V</span>
+            <span>Concept</span>
+          </div>
+        </div>
+        <div class="case-stage"></div>
+        <aside class="case-hero-side">
+          <div class="case-hero-meta-card">
+            <div class="case-hero-meta-block">
+              <h2>Role</h2>
+              <ul>
+                <li>System and interaction design</li>
+                <li>Individual project</li>
+              </ul>
+            </div>
+            <div class="case-hero-meta-block">
+              <h2>Context</h2>
+              <p>Final project, Designing Human-AI Systems, University of Cambridge Online</p>
+            </div>
+            <div class="case-hero-meta-block">
+              <h2>Year</h2>
+              <p>2026</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="summary">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>The project in short</h2>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Problem</h3>
+            <p>After a failure, supervisors reassign machines and people under time pressure, with data that is sometimes out of date.</p>
+          </article>
+          <article class="summary-card">
+            <h3>Status</h3>
+            <p>Design concept. It has not been built or tested with users yet, so the figures below are targets and my own estimates.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Three key decisions</h3>
+            <ol>
+              <li><strong>Clear rules before machine learning.</strong> Every explanation is exactly the rule the system applied.</li>
+              <li><strong>The AI proposes, the supervisor decides.</strong> Nothing reaches a worker without approval.</li>
+              <li><strong>Eyes on the floor.</strong> I moved the flow from a tablet to an augmented reality headset.</li>
+            </ol>
+          </article>
+          <article class="summary-card summary-card--wide summary-card--result">
+            <h3>Outcome</h3>
+            <p>A concept with 15 requirements, each one tied to a function, a test method and a success criterion.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <nav class="case-sections-nav" aria-label="Case study sections">
+      <ul>
+        <li><a href="#problem">Problem</a></li>
+        <li><a href="#concepts">Concepts</a></li>
+        <li><a href="#control">Control</a></li>
+        <li><a href="#interaction">Interaction</a></li>
+        <li><a href="#risks">Risks</a></li>
+        <li><a href="#validation">Verification and validation</a></li>
+        <li><a href="#learnings">Learnings</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" id="problem">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>Understanding the problem</h2>
+          <p>Help supervisors decide quickly how to continue production, knowing which machines can take over and who can operate them.</p>
+        </header>
+        <div class="case-grid-2">
+          <article>
+            <h3>What makes it hard</h3>
+            <ul class="case-bullets">
+              <li>The supervisor is accountable and has very little time.</li>
+              <li>A worker marked as available may be on a break.</li>
+              <li>The AI can be wrong, and a wrong assignment can hurt someone.</li>
+              <li>The factory floor is noisy and changes all the time.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>What the decomposition revealed</h3>
+            <p>Breaking the goal into functions showed steps that were not in the original problem: explain each ranking, handle having no qualified worker, confirm receipt and learn from the outcome.</p>
+          </article>
+        </div>
+        <div class="diagram-pair">
+          <figure class="media-card">
+            <img src="assets/recovery/fast-diagram.webp" alt="FAST diagram: from restoring production safely to the concrete functions of the system" width="957" height="645" loading="lazy" decoding="async" />
+            <figcaption><strong>FAST diagram.</strong> In orange, the functions I discovered along the way.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/recovery/function-structure.webp" alt="Function structure: six functions between the failure signal and the notice to workers" width="990" height="608" loading="lazy" decoding="async" />
+            <figcaption><strong>Function structure.</strong> Six functions, from the failure signal to the notice to workers.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="concepts">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>Three concepts, one choice</h2>
+          <p>I compared them with seven weighted criteria. Speed and transparency counted the most. The scores are my own estimates.</p>
+        </header>
+        <div class="accessibility-table-wrapper" tabindex="0" role="region" aria-label="Comparison of the three concepts">
+          <table class="accessibility-table">
+            <thead><tr><th scope="col"></th><th scope="col">A. Digital baseline</th><th scope="col">B. Explainable rules (chosen)</th><th scope="col">C. Learning assistant</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Finds machines and workers</th><td>Supervisor filters a list</td><td>Explicit rules on capability, skills and shifts</td><td>Model trained on past replacements</td></tr>
+              <tr><th scope="row">Ranks the options</th><td>No ranking</td><td>Weighted rules, explained in plain language</td><td>Learned ranking with a confidence score</td></tr>
+              <tr><th scope="row">Main strength</th><td>Cheap, no AI risk</td><td>The explanation is exactly the rule it applied</td><td>Improves over time</td></tr>
+              <tr><th scope="row">Main weakness</th><td>No real support under time pressure</td><td>Rules need an owner and regular review</td><td>Hard to explain, needs a history that does not exist yet</td></tr>
+              <tr><th scope="row">Weighted score</th><td>58%</td><td><strong>81%</strong></td><td>67%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">Concept B also records every decision and override. That is the data concept C would need, so it is a first step towards it.</p>
+      </div>
+    </section>
+
+    <section class="section" id="control">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>How much to automate</h2>
+          <p>The system does the data work. The decision stays with the supervisor.</p>
+        </header>
+        <div class="accessibility-table-wrapper" tabindex="0" role="region" aria-label="Automation level of each function">
+          <table class="accessibility-table">
+            <thead><tr><th scope="col">Function</th><th scope="col">Level, 1 to 10</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Receive and process data</th><td>7</td><td>Pulls production and staff data automatically</td></tr>
+              <tr><th scope="row">Identify machines</th><td>8</td><td>Matches capability and availability, explains exclusions when asked</td></tr>
+              <tr><th scope="row">Identify workers</th><td>8</td><td>Matches skills, certification and shift, explains exclusions when asked</td></tr>
+              <tr><th scope="row">Combine and rank</th><td>3</td><td>Offers a few explained options, the supervisor chooses</td></tr>
+              <tr><th scope="row">Present and decide</th><td>Human</td><td>The supervisor confirms or overrides</td></tr>
+              <tr><th scope="row">Notify and log</th><td>5</td><td>Only after approval</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">I kept ranking low on purpose. If the system chose alone, supervisors could stop checking it.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="interaction">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>Interaction strategy</h2>
+          <p>Ranked cards appear in an augmented reality panel that opens on demand and stays fixed in space, so it does not block the view.</p>
+        </header>
+        <div class="reference-images">
+          <figure class="media-card">
+            <img src="assets/recovery/headset-view.webp" alt="Factory floor seen through the headset. Press 12 has stopped and a panel shows three ranked options" width="1600" height="1000" loading="lazy" decoding="async" />
+            <figcaption><strong>Headset view.</strong> Machine status on the floor and the ranked cards in a panel at the side.</figcaption>
+          </figure>
+          <div class="diagram-pair">
+          <figure class="media-card">
+            <img src="assets/recovery/option-card.webp" alt="Option card marked To check, with its reasons, the age of the data and a locked Confirm button" width="1600" height="900" loading="lazy" decoding="async" />
+            <figcaption><strong>Option card.</strong> Old data is marked and must be opened before approval.</figcaption>
+          </figure>
+          <figure class="media-card">
+            <img src="assets/recovery/tablet-view.webp" alt="Tablet with a map of the plant floor and a chart that compares three options" width="1600" height="1060" loading="lazy" decoding="async" />
+            <figcaption><strong>Optional tablet.</strong> Plant floor map and comparison of the options.</figcaption>
+          </figure>
+          </div>
+          <p class="case-note">These are reference illustrations with sample data, made to explain the concept. They are not final interface designs.</p>
+        </div>
+        <div class="case-grid-2">
+          <article>
+            <h3>How the assistant behaves</h3>
+            <ul class="case-bullets">
+              <li><strong>Proposes without imposing.</strong> A few ranked cards, each with a one-line explanation.</li>
+              <li><strong>Asks only when needed.</strong> If a value is uncertain, it asks for a quick confirmation.</li>
+              <li><strong>Matches its certainty.</strong> With doubts, it shows more options and marks what to check.</li>
+              <li><strong>Admits when there is no match.</strong> It shows the nearest alternatives or escalates.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>How the supervisor stays in control</h3>
+            <ul class="case-bullets">
+              <li><strong>"Why not this one?"</strong> shows the rule that excluded an option.</li>
+              <li><strong>"To check"</strong> marks old data and must be opened before approval.</li>
+              <li><strong>Pinch or physical button</strong> to confirm, because voice fails on a noisy floor.</li>
+              <li><strong>Manual mode</strong> is always available, and a tablet shows more detail.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="risks">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>Process and risks</h2>
+          <p>I mapped who does what, then marked where it can fail. A risk under 1 is acceptable, but anything that can injure a person needs a control anyway.</p>
+        </header>
+        <div class="swimlane-layout">
+          <figure class="media-card">
+            <img src="assets/recovery/swimlane.webp" alt="Process diagram with lanes for machine, plant data, assistant, supervisor and workers, with five risks marked" width="1412" height="2103" loading="lazy" decoding="async" />
+            <figcaption><strong>Process diagram.</strong> R1 to R5 are the five risks in the table.</figcaption>
+          </figure>
+          <div class="accessibility-table-wrapper" tabindex="0" role="region" aria-label="Main risks and their controls">
+          <table class="accessibility-table">
+            <thead><tr><th scope="col">Risk</th><th scope="col">Likelihood x impact</th><th scope="col">Control in the design</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">R1. Uncertified or unavailable worker proposed</th><td>0.9</td><td>Certification checked at proposal time, worker confirms before starting</td></tr>
+              <tr><th scope="row">R2. Replacement machine locked or unsafe</th><td>0.5</td><td>Reads the maintenance lock, marks old status as "To check"</td></tr>
+              <tr><th scope="row">R3. A poor option ranked first</th><td>1.2</td><td>Each card shows what the option takes from other lines, overrides are reviewed</td></tr>
+              <tr><th scope="row">R4. Top card approved without reading</th><td>2.4</td><td>Uncertain data must be opened before approval</td></tr>
+              <tr><th scope="row">R5. Worker does not see the message</th><td>0.5</td><td>Read receipt, supervisor alerted after 3 minutes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="validation">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>Verification and validation</h2>
+          <p>Verification shows that the system was built right. Validation shows that it is the right system. The criteria are targets for future tests, not results.</p>
+        </header>
+        <h3>Verification: 15 requirements</h3>
+        <p>Each requirement is traced to a function, a context of use, a test method and a measurable criterion.</p>
+        <div class="accessibility-table-wrapper" tabindex="0" role="region" aria-label="Verification matrix with 15 requirements">
+          <table class="accessibility-table verification-table">
+            <thead><tr><th scope="col">Requirement</th><th scope="col">Method</th><th scope="col">Function and context</th><th scope="col">Success criterion</th><th scope="col">Risk</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1. State it when no machine or certified worker is available, and offer alternatives or escalation</th><td data-label="Method">Test</td><td data-label="Function">F1, F4. No match</td><td data-label="Criterion">0 uncertified proposals in 50 scenarios, message shown in all</td><td data-label="Risk">R1</td></tr>
+              <tr><th scope="row">2. Never propose a worker with a missing or expired certification</th><td data-label="Method">Test</td><td data-label="Function">F3. Stale data</td><td data-label="Criterion">0 in 200 scenarios, 40 with expired certificates</td><td data-label="Risk">R1</td></tr>
+              <tr><th scope="row">3. Never propose a machine with an active maintenance lock</th><td data-label="Method">Test</td><td data-label="Function">F2. Stale data</td><td data-label="Criterion">0 in 200 scenarios, 30 with locks</td><td data-label="Risk">R2</td></tr>
+              <tr><th scope="row">4. Rank first an option an expert would accept</th><td data-label="Method">Analysis</td><td data-label="Function">F4. All contexts</td><td data-label="Criterion">At least 95% agreement with experts on 100 or more past failures</td><td data-label="Risk">R3</td></tr>
+              <tr><th scope="row">5. Each card states 2 or 3 ranking factors and its effect on other lines</th><td data-label="Method">Inspection</td><td data-label="Function">F4, F5. All contexts</td><td data-label="Criterion">All cards comply, no internal codes</td><td data-label="Risk">R3</td></tr>
+              <tr><th scope="row">6. Show data age and mark stale data "To check"</th><td data-label="Method">Demonstration</td><td data-label="Function">F1, F5. Stale data</td><td data-label="Criterion">A value past the threshold marks its card</td><td data-label="Risk">R1, R2</td></tr>
+              <tr><th scope="row">7. A "To check" card cannot be approved until its reason is opened</th><td data-label="Method">Test</td><td data-label="Function">F5. Time pressure</td><td data-label="Criterion">Approval blocked until the reason is opened</td><td data-label="Risk">R4</td></tr>
+              <tr><th scope="row">8. "Why not?" shows the rule that excluded the candidate</th><td data-label="Method">Test</td><td data-label="Function">F1, F3</td><td data-label="Criterion">50 random exclusions, 100% match the log</td><td data-label="Risk">R4</td></tr>
+              <tr><th scope="row">9. No notification before approval</th><td data-label="Method">Test</td><td data-label="Function">F6. Network loss</td><td data-label="Criterion">0 across all test paths</td><td data-label="Risk">R1, R2</td></tr>
+              <tr><th scope="row">10. Alert the supervisor if no worker confirms within 3 minutes</th><td data-label="Method">Demonstration</td><td data-label="Function">F6. No signal</td><td data-label="Criterion">Alert at 3 minutes, plus or minus 10 seconds</td><td data-label="Risk">R5</td></tr>
+              <tr><th scope="row">11. Log every decision, override and reason</th><td data-label="Method">Inspection</td><td data-label="Function">F6</td><td data-label="Criterion">100% logged, every override has a reason</td><td data-label="Risk">R3</td></tr>
+              <tr><th scope="row">12. The headset shows machine status on gaze. The panel opens only on demand and stays fixed</th><td data-label="Method">Demonstration</td><td data-label="Function">F1, F5</td><td data-label="Criterion">Status within 2 seconds, panel never opens unprompted</td><td data-label="Risk">Headset</td></tr>
+              <tr><th scope="row">13. Supervisors decide quickly</th><td data-label="Method">Test</td><td data-label="Function">F4 to F6. Noisy floor</td><td data-label="Criterion">At least 90% suitable decisions within 2 minutes</td><td data-label="Risk">R4</td></tr>
+              <tr><th scope="row">14. Supervisors catch a wrong top recommendation</th><td data-label="Method">Test, seeded errors</td><td data-label="Function">F4, F5. Time pressure</td><td data-label="Criterion">At least 80% caught</td><td data-label="Risk">R1, R4</td></tr>
+              <tr><th scope="row">15. Supervisors can predict the system's choice</th><td data-label="Method">Test, forward simulation</td><td data-label="Function">F4</td><td data-label="Criterion">At least 80% correct predictions</td><td data-label="Risk">R4</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="case-note">F1 receive data, F2 identify machines, F3 identify workers, F4 combine and rank, F5 present and decide, F6 notify and log. R1 to R5 are the risks in the previous section.</p>
+        <div class="case-grid-2">
+          <article>
+            <h3>Validation: three steps</h3>
+            <ol class="plan-list">
+              <li><strong>Heuristic evaluation.</strong> 3 to 5 evaluators, working individually, inspect the cards against Amershi et al.'s guidelines on realistic failure tasks.</li>
+              <li><strong>Experiment.</strong> Supervisors handle simulated failures with the assistant or with today's manual process. It measures decision time, correct assignments, errors caught and workload, with separate groups so that learning one method does not affect the other.</li>
+              <li><strong>Deployment study.</strong> A pilot on one line that logs overrides, with short surveys and observation of how people adapt it, such as assigning by radio.</li>
+            </ol>
+          </article>
+          <article>
+            <h3>Governance</h3>
+            <ul class="case-bullets">
+              <li>A named engineer owns the ranking rules, and changes are tested on past failures first.</li>
+              <li>Overrides are reviewed every week.</li>
+              <li>More automation needs measured error rates and a check against the EU AI Act.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="learnings">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>What changed my mind</h2>
+        </header>
+        <div class="case-grid-2">
+          <article>
+            <h3>From tablet to headset</h3>
+            <p>I first designed the cards for a tablet. The situation awareness analysis made me reconsider: a supervisor reading a tablet is not watching the floor.</p>
+          </article>
+          <article>
+            <h3>How I used AI</h3>
+            <p>I used Claude to condense my coursework and write in English. It also made the reference illustrations from my report. The design decisions, concepts, analysis and diagrams are mine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>More case studies</h2>
+          <p>Products I designed for returns and warehouse operations.</p>
+        </header>
+        <div class="more-projects-grid">
+          <a href="retoure24.html" class="more-project-card">
+            <span class="more-project-kicker">Returns platform</span>
+            <h3 class="more-project-title">Retoure24 <br /> Multi-Store Returns Management</h3>
+            <p class="more-project-meta">SaaS platform that lets merchants manage returns from several stores in one place.</p>
+          </a>
+          <a href="handheld.html" class="more-project-card">
+            <span class="more-project-kicker">On-the-floor UX</span>
+            <h3 class="more-project-title">Handheld PWA <br /> Mobile Warehouse Operations</h3>
+            <p class="more-project-meta">Scan-first mobile app for warehouse operators, with immediate feedback at every step.</p>
+          </a>
+          <a href="wemalo-wms.html" class="more-project-card">
+            <span class="more-project-kicker">Warehouse backbone</span>
+            <h3 class="more-project-title">WEMALO WMS <br /> Interface Redesign</h3>
+            <p class="more-project-meta">Redesign of the internal system behind inventory, inbound and outbound flows.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer-minimal">
+    <div class="container">
+      <p>© <span id="year">2026</span> Ana Prieto.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="Back to top">↑</button>
+
+  <div class="lightbox" id="lightbox">
+  <div class="lightbox__backdrop" data-lightbox-close></div>
+
+  <div class="lightbox__content">
+    <button
+      class="lightbox__close"
+      type="button"
+      aria-label="Close image viewer"
+      data-lightbox-close
+    >
+      ×
+    </button>
+
+    <div class="lightbox__media-wrap">
+      <img class="lightbox__img" alt="" />
+      <video class="lightbox__video" controls playsinline></video>
+    </div>
+
+    <p class="lightbox__caption"></p>
+  </div>
+</div>
+  <script src="js/main.js"></script>
+</body>
+</html>

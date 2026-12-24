@@ -51,6 +51,7 @@ html:not(.scene) .stop { background: radial-gradient(ellipse 60% 70% at 65% 50%,
 #project-handheld { --tint: #66750b; }
 #project-wemalo-dashboard { --tint: #1c3fae; }
 #project-wemalo-wms { --tint: #a02a5b; }
+#project-ai-recovery { --tint: #4b2bb3; }
 #about { --tint: #96573a; }
 html:not(.scene) .stop { min-height: 0; padding-block: 72px; gap: 5vw; scroll-margin-top: 0; }
 html:not(.scene) .intro { min-height: 100vh; padding-block: 0; }
