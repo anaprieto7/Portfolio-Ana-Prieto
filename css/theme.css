@@ -1,11 +1,5 @@
 /* Shared look: typefaces, colours and header for the home page and the cases. */
 @font-face {
-  font-family: "Unbounded";
-  src: url("../assets/fonts/unbounded-latin.woff2") format("woff2");
-  font-weight: 200 900;
-  font-display: swap;
-}
-@font-face {
   font-family: "Figtree";
   src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
   font-weight: 300 900;
@@ -16,7 +10,6 @@
   color-scheme: dark;
   --space: #07090c;
   --glow: #3d4c5c;
-  --font-title: "Unbounded", system-ui, sans-serif;
   --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
