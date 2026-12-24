@@ -3,18 +3,15 @@
    ========================= */
 
 :root {
-  --page-bg: #f4f3ef;
-  --page-bg-alt: #f8f7f4;
-  --border-soft: #dedcd3;
-  --border-strong: #c7c3b7;
+  --page-bg: #07090c;
+  --page-bg-alt: #0d1116;
+  --border-soft: #262d37;
+  --border-strong: #3a4452;
 
-  --text-main: #151515;
-  --text-subtle: #625e56;
-  --text-soft: #6c675d;
+  --text-main: #f4f6f9;
+  --text-subtle: #b9c1cd;
+  --text-soft: #a9b2bf;
 
-  --accent: #c7923e;
-  --accent-text: #85570f; /* accent legible en texto */
-  --accent-soft: rgba(199, 146, 62, 0.12);
 
   --max-width: 1040px;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
@@ -29,9 +26,6 @@
 
    overflow-x: hidden; 
  
-  --icon-accent: #C7923E;
-  --icon-accent-soft: #D6A85A;
-  --icon-accent-strong: #B37A2B;
 
  
 }
@@ -40,11 +34,11 @@
 .case-hero-banner {
   position: relative;
   padding: 4.5rem 0 3.2rem;
-  color: #111;
+  color: var(--text-main);
   overflow: hidden;
   background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), rgba(244, 243, 239, 0.95)),
-    var(--case-hero-bg, #f5f4f0);
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.05), rgba(7, 9, 12, 0.96)),
+    var(--case-hero-bg, #12161c);
 }
 
 .case-hero-banner::before {
@@ -142,15 +136,15 @@ section {
   z-index: 40;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  background: rgba(244, 243, 239, 0.9);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(7, 9, 12, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   transition: background 0.25s ease, border-color 0.25s ease,
     backdrop-filter 0.25s ease;
 }
 
 .glass-nav.scrolled {
-  background: rgba(244, 243, 239, 0.96);
-  border-bottom-color: rgba(0, 0, 0, 0.14);
+  background: rgba(7, 9, 12, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -172,7 +166,7 @@ section {
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #111;
+  color: var(--text-main);
 }
 
 /* NAV LINKS */
@@ -191,7 +185,7 @@ section {
 }
 
 .nav a:hover {
-  color: #111;
+  color: var(--text-main);
   letter-spacing: 0.18em;
   opacity: 0.85;
 }
@@ -299,10 +293,10 @@ section-label {
   background:
     linear-gradient(
       to bottom,
-      rgba(244, 243, 239, 0.96),
-      rgba(244, 243, 239, 0.98)
+      rgba(7, 9, 12, 0.96),
+      rgba(7, 9, 12, 0.96)
     ),
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.7), transparent 55%);
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.05), transparent 55%);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   z-index: 0;
@@ -353,7 +347,7 @@ section-label {
   padding: 0.3rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text-soft);
 }
 
@@ -385,7 +379,7 @@ section-label {
 .case-hero-meta {
   padding: 1.6rem 1.5rem;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   display: flex;
   flex-direction: column;
@@ -511,7 +505,7 @@ section-label {
   margin: 0;
   padding: 1rem 1.1rem;
   border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   font-size: 0.95rem;
 }
@@ -555,7 +549,7 @@ section-label {
 .media-card {
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: #fff;
+  background: #12161c;
   border: 1px solid var(--border-soft);
 }
 
@@ -621,7 +615,7 @@ section-label {
   position: relative;
   padding: 1.5rem 1.6rem 1.3rem;
   border-radius: var(--radius-lg);
-  background: #fff;
+  background: #12161c;
   border: 1px solid var(--border-soft);
   box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
   transition: transform 0.18s ease-out, box-shadow 0.18s ease-out,
@@ -687,8 +681,8 @@ section-label {
   line-height: 0;
   cursor: pointer;
 
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
@@ -711,8 +705,8 @@ section-label {
 }
 
 .back-to-top:hover {
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(0, 0, 0, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 /* BACK TO TOP – RESPONSIVE */
@@ -769,8 +763,8 @@ section-label {
   border-radius: 999px;
   background: linear-gradient(
     to bottom,
-    rgba(199, 146, 62, 0.35),
-    rgba(199, 146, 62, 0.0)
+    rgb(var(--glow-rgb) / 0.35),
+    rgb(var(--glow-rgb) / 0.0)
   );
 }
 
@@ -799,8 +793,8 @@ section-label {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 
-  background: rgba(199, 146, 62, 0.16);
-  color: #5d4420;
+  background: rgb(var(--glow-rgb) / 0.16);
+  color: var(--accent-text);
 }
 
 /* Texto interior del paso */
@@ -907,12 +901,12 @@ section-label {
 
 .badge.before {
   background: rgba(150, 94, 68, 0.16);
-  color: #8a5135;
+  color: var(--accent-text);
 }
 
 .badge.after {
   background: rgba(80, 140, 90, 0.18);
-  color: #2d5c36;
+  color: #7fd694;
 }
 
 /* MEDIA GRID TWEAKS */
@@ -949,7 +943,7 @@ section-label {
   margin: 0;
   padding: 0.8rem 1rem;
   border-radius: 22px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   box-shadow:
@@ -1076,10 +1070,10 @@ section-label {
 .visual-system .media-card {
   max-width: 280px;
   margin-inline: auto;
-  background: #fdfcf9;
+  background: #12161c;
   border-radius: 22px;
   padding: 1rem 1rem 1.2rem;
-  border: 1px solid rgba(0, 0, 0, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .visual-system .media-card img {
@@ -1099,8 +1093,8 @@ section-label {
   flex: 1 1 190px;
   padding: 0.75rem 1rem;
   border-radius: 18px;
-  background: #f4f2ec;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #12161c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.83rem;
 }
 
@@ -1217,7 +1211,7 @@ section-label {
 }
 
 .lightbox__close:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Cursor de zoom para indicar interactividad */
@@ -1258,8 +1252,8 @@ section-label {
 .browser-mockup {
   border-radius: 20px;
   overflow: hidden;
-  background: #fdfcf9;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: #12161c;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 16px 40px rgba(0, 0, 0, 0.12),
     0 0 0 1px rgba(255, 255, 255, 0.8);
@@ -1273,10 +1267,10 @@ section-label {
   padding: 0.55rem 0.9rem;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.96),
-    rgba(244, 243, 239, 0.98)
+    rgba(255, 255, 255, 0.05),
+    rgba(7, 9, 12, 0.96)
   );
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Dots tipo macOS */
@@ -1301,8 +1295,8 @@ section-label {
   min-width: 0;
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(0, 0, 0, 0.03);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.76rem;
   color: var(--text-subtle);
   overflow: hidden;
@@ -1377,7 +1371,7 @@ section-label {
 
 .showcase-item {
   max-width: 100%;
-  background: #fff;
+  background: #12161c;
   border-radius: 18px;
   overflow: hidden;
   box-shadow: 0 4px 20px rgba(0,0,0,0.05);
@@ -1403,12 +1397,12 @@ section-label {
 .showcase-item h3 {
   margin: 0 0 0.4rem;
   font-size: 1.25rem;
-  color: #222;
+  color: var(--text-main);
   font-weight: 600;
 }
 
 .showcase-item p {
-  color: #555;
+  color: var(--text-subtle);
   margin: 0;
   line-height: 1.5;
 }
@@ -1428,10 +1422,10 @@ section-label {
   position: sticky;
   top: 50px; /* debajo del header glass */
   z-index: 50;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(12px);
   padding: 12px 0;
-  border-bottom: 1px solid rgba(0,0,0,0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 4px 14px rgba(0,0,0,0.04);
 }
 
@@ -1448,7 +1442,7 @@ section-label {
 
 .case-sections-nav a {
   font-size: 15px;
-  color: #666;
+  color: var(--text-subtle);
   text-decoration: none;
   padding: 6px 10px;
   border-radius: 6px;
@@ -1456,7 +1450,7 @@ section-label {
 }
 
 .case-sections-nav a:hover {
-  color: #000;
+  color: var(--text-main);
   background: rgba(0,0,0,0.06);
 }
 
@@ -1513,7 +1507,7 @@ section-label {
 .case-hero-product img {
   width: 260px;               /* tamaño equilibrado */
   border-radius: 1.25rem;     /* matches your cards */
-  background: rgba(255,255,255,0.6);
+  background: rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(8px);
 }
 
@@ -1567,8 +1561,8 @@ section-label {
   width: 100%;
   padding: 1.5rem 1.6rem;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(0, 0, 0, 0.09);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .case-hero-meta-card .case-hero-meta-block + .case-hero-meta-block {
@@ -1652,11 +1646,11 @@ section-label {
 }
 
 .case-fact-block {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 20px;
   padding: 1.8rem 1.8rem 1.6rem;
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .case-fact-block h3 {
@@ -1695,7 +1689,7 @@ section-label {
 
 .persona-card {
   margin: 0;
-  background: white;
+  background: #12161c;
   padding: 1rem;
   border-radius: 16px;
   border: 1px solid var(--border-soft);
@@ -1918,20 +1912,20 @@ section-label {
   font-weight: 600;
   font-size: 0.95rem;
   color: var(--text-main);
-  border-left: 1px solid rgba(0,0,0,0.04);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* FILAS CON LÍNEAS Y STRIPING SUAVE */
 .journey-row {
-  border-bottom: 1px solid rgba(0,0,0,0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .journey-row:nth-of-type(odd) {
-  background: rgba(255,255,255,0.7);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .journey-row:nth-of-type(even) {
-  background: rgba(255,255,255,0.4);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .journey-row:last-child {
@@ -1943,7 +1937,7 @@ section-label {
   padding: 1rem .75rem;
   font-size: 0.9rem;
   color: var(--text-subtle);
-  border-left: 1px solid rgba(0,0,0,0.03);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .journey-cell:first-child {
@@ -1952,7 +1946,7 @@ section-label {
 
 /* Columna de labels (What Jonas does, Tools, Experience) */
 .journey-label {
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.05);
   font-weight: 600;
   color: var(--text-main);
   position: sticky;
@@ -1964,8 +1958,8 @@ section-label {
 .journey-row--experience {
   background: linear-gradient(
     to right,
-    rgba(199,146,62,0.06),
-    rgba(199,146,62,0.02)
+    rgb(var(--glow-rgb) / 0.06),
+    rgb(var(--glow-rgb) / 0.02)
   );
 }
 
@@ -2044,7 +2038,7 @@ section-label {
 }
 
 .persona-card {
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 18px;
   padding: 1.5rem 1.6rem;
   border: 1px solid var(--border-soft);
@@ -2097,7 +2091,7 @@ section-label {
 .persona-tag {
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   background: var(--accent-soft);
   font-size: 0.75rem;
   font-weight: 500;
@@ -2144,10 +2138,10 @@ section-label {
 }
 
 .persona-list {
-  background: rgba(249, 247, 243, 0.9);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 12px;
   padding: 0.7rem 0.8rem;
-  border: 1px solid rgba(0,0,0,0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .section-alt .persona-list {
@@ -2439,7 +2433,7 @@ section-label {
   height: 40px;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 6px 20px rgba(0,0,0,0.12);
   display: flex;
   align-items: center;
@@ -2463,7 +2457,7 @@ section-label {
 .persona-arrow:hover {
   transform: translateY(-50%) scale(1.05);
   box-shadow: 0 10px 24px rgba(0,0,0,0.2);
-  background: #fff;
+  background: #12161c;
 }
 
 /* MOBILE: swipe, sin zoom loco ni flechas */
@@ -2541,7 +2535,7 @@ section-label {
   scroll-snap-align: center;
   border-radius: 16px;
   overflow: hidden;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 12px 28px rgba(0,0,0,0.12);
   transition: transform 0.35s ease, opacity 0.35s ease, box-shadow 0.35s ease;
   transform-origin: center;
@@ -2572,7 +2566,7 @@ section-label {
   height: 42px;
   border-radius: 50%;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 6px 20px rgba(0,0,0,0.15);
   display: flex;
   align-items: center;
@@ -2679,7 +2673,7 @@ section-label {
 
 /* Cards */
 .exec-card {
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   border-radius: 18px;
   padding: 1.6rem 1.6rem 1.3rem;
@@ -2694,8 +2688,8 @@ section-label {
 .exec-card--tinted {
   background: linear-gradient(
     180deg,
-    rgba(199,146,62,0.10),
-    rgba(255,255,255,0.55)
+    rgb(var(--glow-rgb) / 0.10),
+    rgba(255, 255, 255, 0.05)
   );
 }
 /* Icon list (What I built) */
@@ -2753,7 +2747,7 @@ section-label {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.7);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--accent-text);
   font-weight: 600;
 }
@@ -3073,7 +3067,7 @@ section-label {
   display: inline-flex;
   border: 1px solid var(--border-soft);
   border-radius: 999px;
-  background: rgba(255,255,255,0.6);
+  background: rgba(255, 255, 255, 0.05);
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -3101,14 +3095,14 @@ section-label {
 
 .flow-lane {
   display: none;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 16px;
   padding: 0.95rem;
-  background: rgba(255,255,255,0.7);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .section-alt .flow-lane {
-  background: rgba(255,255,255,0.55);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .flow-lane.is-active {
@@ -3155,8 +3149,8 @@ section-label {
 }
 
 .flow-step {
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.95);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 14px;
   padding: 0.7rem 0.75rem;
   display: inline-flex;
@@ -3181,8 +3175,8 @@ section-label {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -3227,8 +3221,8 @@ section-label {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  border: 1px solid rgba(0,0,0,0.08);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 999px;
   padding: 0.32rem 0.65rem;
   color: var(--text-subtle);
@@ -3264,7 +3258,7 @@ section-label {
   margin-top: 2rem;
   border: 1px solid var(--border-soft);
   border-radius: 12px;
-  background: rgba(255,255,255,0.9);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 
@@ -3387,7 +3381,7 @@ section-label {
   padding: 0.35rem 0.7rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.6);
+  background: rgba(255, 255, 255, 0.05);
   font-size: 0.85rem;
 }
 
@@ -3421,9 +3415,9 @@ section-label {
 /* Panel wrappers */
 .flow-panel{
   border-radius: 16px;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
-  background: rgba(255,255,255,0.18);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .section-alt .flow-panel{
@@ -3436,8 +3430,8 @@ section-label {
   justify-content: space-between;
   gap: .8rem;
   padding: .9rem 1rem;
-  border-bottom: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.35);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .flow-panel__note{
@@ -3450,7 +3444,7 @@ section-label {
   margin: 0;
   border: 0;
   border-radius: 0;
-  background: rgba(255,255,255,0.20);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 /* Counter pill */
@@ -3467,7 +3461,7 @@ section-label {
   padding: .45rem .75rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.55);
+  background: rgba(255, 255, 255, 0.05);
   font-weight: 700;
 }
 
@@ -3490,8 +3484,8 @@ section-label {
 
 /* Where it improved */
 .flow-improved{
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: 1rem 1rem 1.05rem;
 }
@@ -3516,8 +3510,8 @@ section-label {
   align-items: start;
   padding: .7rem .8rem;
   border-radius: 14px;
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .flow-improved__dot{
@@ -3526,7 +3520,7 @@ section-label {
   border-radius: 999px;
   margin-top: .35rem;
   background: var(--accent);
-  box-shadow: 0 0 0 6px rgba(199,146,62,0.16);
+  box-shadow: 0 0 0 6px rgb(var(--glow-rgb) / 0.16);
 }
 
 .flow-improved__label{
@@ -3596,7 +3590,7 @@ section-label {
   padding: .55rem .85rem;
   border-radius: 999px;
   border: 1px solid var(--border-soft);
-  background: rgba(255,255,255,0.55);
+  background: rgba(255, 255, 255, 0.05);
   box-shadow: 0 8px 20px rgba(0,0,0,0.08);
   font-weight: 600;
 }
@@ -3612,8 +3606,8 @@ section-label {
 
 /* Rows */
 .flow-row {
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 16px;
   padding: .95rem .95rem 1rem;
   margin-top: .85rem;
@@ -3643,13 +3637,13 @@ section-label {
   font-size: .85rem;
   font-weight: 650;
   border: 1px solid var(--border-soft);
-  background: #fff;
+  background: #12161c;
 }
 
 .flow-pill--before { opacity: .85; }
 .flow-pill--after {
-  border-color: rgba(199, 146, 62, 0.35);
-  background: rgba(199, 146, 62, 0.10);
+  border-color: rgb(var(--glow-rgb) / 0.35);
+  background: rgb(var(--glow-rgb) / 0.10);
   color: var(--text-main);
 }
 
@@ -3658,8 +3652,8 @@ section-label {
   position: relative;
   height: 140px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.30);
-  border: 1px solid rgba(0,0,0,0.06);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
@@ -3720,8 +3714,8 @@ section-label {
   width: 44px;
   height: 44px;
   border-radius: 14px;
-  background: rgba(255,255,255,0.85);
-  border: 1px solid rgba(0,0,0,0.08);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -3745,8 +3739,8 @@ section-label {
 .flow-improve {
   margin-top: 1rem;
   border-radius: 16px;
-  border: 1px solid rgba(0,0,0,0.06);
-  background: rgba(255,255,255,0.30);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
   padding: .95rem;
 }
 
@@ -3767,8 +3761,8 @@ section-label {
   gap: .45rem;
   padding: .45rem .7rem;
   border-radius: 999px;
-  border: 1px solid rgba(199, 146, 62, 0.35);
-  background: rgba(199, 146, 62, 0.10);
+  border: 1px solid rgb(var(--glow-rgb) / 0.35);
+  background: rgb(var(--glow-rgb) / 0.10);
   color: var(--text-main);
   font-size: .92rem;
 }
@@ -3817,9 +3811,9 @@ section-label {
   text-align: center;
   white-space: nowrap;
 
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 999px;
-  border: 1px solid rgba(0,0,0,.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 6px 16px rgba(0,0,0,.08);
 
   color: var(--text-main);
@@ -3829,10 +3823,10 @@ section-label {
 .flow-after .step-label {
   border-color: var(--accent);
   color: var(--accent-text);
-  background: rgba(255,255,255,0.98);
+  background: rgba(255, 255, 255, 0.05);
 }
 .section-alt .flow-after .step-label {
-  background: rgba(199,146,62,0.10);
+  background: rgb(var(--glow-rgb) / 0.10);
 }
 
 .pipeline-step-label {
@@ -3843,7 +3837,7 @@ section-label {
   padding: 0.4rem 0.8rem;
   border-radius: 999px;
 
-  background: #fff;
+  background: #12161c;
   border: 1px solid var(--border-soft);
 
   font-size: 0.85rem;
@@ -3873,10 +3867,10 @@ section-label {
 .pipeline-step-label--after {
   border-color: var(--accent);
   color: var(--accent-text);
-  background: rgba(255,255,255,0.98);
+  background: rgba(255, 255, 255, 0.05);
 }
 .section-alt .pipeline-step-label--after {
-  background: rgba(199,146,62,0.10);
+  background: rgb(var(--glow-rgb) / 0.10);
 }
 
 
@@ -3890,9 +3884,9 @@ section-label {
   width: 100%;
   height: 80vh;            /* 👈 CLAVE */
   min-height: 720px;       /* para desktop */
-  border: 1px solid rgba(0,0,0,0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  background: #fff;
+  background: #12161c;
 }
 
 /* Si usas browser mockup */
@@ -3924,7 +3918,7 @@ section-label {
   margin: 2rem 0;
   border-radius: 14px;
   border: 1px solid var(--border-soft);
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .accessibility-table {
@@ -3944,7 +3938,7 @@ section-label {
 
 .accessibility-table td {
   padding: 0.9rem 1.2rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   color: var(--text-subtle);
 }
 
@@ -3953,12 +3947,12 @@ section-label {
 }
 
 .accessibility-table tr:hover {
-  background: rgba(199, 146, 62, 0.05);
+  background: rgb(var(--glow-rgb) / 0.05);
 }
 
 /* Estados */
 .status-yes {
-  color: #2d5c36;
+  color: #7fd694;
   font-weight: 600;
   background: rgba(80, 140, 90, 0.12);
   border-radius: 4px;
@@ -3967,7 +3961,7 @@ section-label {
 }
 
 .status-partial {
-  color: #8a6d3b;
+  color: var(--accent-text);
   font-weight: 600;
   background: rgba(255, 193, 7, 0.12);
   border-radius: 4px;
@@ -3992,7 +3986,7 @@ section-label {
 }
 
 .principle-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   border-radius: 16px;
   padding: 1.3rem 1.2rem;
@@ -4029,10 +4023,10 @@ section-label {
   border-radius: 16px;
   background: linear-gradient(
     to bottom right,
-    rgba(199, 146, 62, 0.08),
-    rgba(199, 146, 62, 0.02)
+    rgb(var(--glow-rgb) / 0.08),
+    rgb(var(--glow-rgb) / 0.02)
   );
-  border: 1px solid rgba(199, 146, 62, 0.15);
+  border: 1px solid rgb(var(--glow-rgb) / 0.15);
 }
 
 .accessibility-impact h4 {
@@ -4067,7 +4061,7 @@ section-label {
 
 /* Estados adicionales para la tabla */
 .status-contextual {
-  color: #8a6d3b;
+  color: var(--accent-text);
   font-weight: 600;
   background: rgba(255, 193, 7, 0.12);
   border-radius: 4px;
@@ -4146,7 +4140,7 @@ section-label {
 .accessibility-feature {
   padding: 1rem 1.1rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
 }
 
@@ -4180,7 +4174,7 @@ section-label {
 }
 
 .feature-item {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   border-radius: 12px;
   padding: 1.2rem 1.1rem;
@@ -4220,7 +4214,7 @@ section-label {
 }
 
 .metric-card {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-soft);
   border-radius: 14px;
   padding: 1.3rem 1.2rem;
@@ -4299,16 +4293,16 @@ section-label {
   width: 100%;
   height: auto;
   border-radius: 6px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 /* Caption */
 .diagram-item figcaption {
   margin-top: 12px;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-subtle);
   line-height: 1.4;
-  background: #fff;
+  background: #12161c;
 }
 
 
@@ -4322,9 +4316,9 @@ section-label {
 .diagram-frame {
   width: 100%;
   height: 100%;
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
-  background: rgba(255,255,255,0.35);
+  background: rgba(255, 255, 255, 0.05);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4387,7 +4381,7 @@ section-label {
 }
 
 .summary-card {
-  background: #fff;
+  background: #12161c;
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   padding: 1.4rem 1.5rem;
@@ -4418,7 +4412,7 @@ section-label {
 
 .summary-card--result {
   background: var(--accent-soft);
-  border-color: rgba(199, 146, 62, 0.35);
+  border-color: rgb(var(--glow-rgb) / 0.35);
 }
 
 .summary-card--result p {
@@ -4438,7 +4432,7 @@ section-label {
   padding: 0.55rem 1.2rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
-  background: #fff;
+  background: #12161c;
   font-size: 0.95rem;
   cursor: pointer;
   list-style: none;
@@ -4541,7 +4535,7 @@ img {
 
 .lightbox__img {
   max-height: calc(100vh - 8rem);
-  background: #fff;
+  background: #12161c;
   cursor: zoom-in;
 }
 
@@ -4595,7 +4589,7 @@ header[id] {
 }
 
 .case-sections-nav {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .case-sections-nav ul {
@@ -4616,7 +4610,7 @@ header[id] {
 .case-sections-nav a {
   display: block;
   font-size: 14px;
-  color: #555;
+  color: var(--text-subtle);
 }
 
 /* =========================

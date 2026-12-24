@@ -19,28 +19,40 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
+  <meta name="theme-color" content="#07090c" />
   <link rel="stylesheet" href="css/case-study.css" />
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/case-theme.css" />
+  <script>
+    // The 3D scene needs WebGL and is skipped with reduced motion. Still images take its place.
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("scene");
+    } catch (e) {}
+  </script>
+  <script src="js/vendor/three-0.159.min.js" defer></script>
+  <script src="js/gallery.js" defer></script>
 </head>
-<body id="top" class="page">
+<body data-case="wemalo-dashboard" id="top" class="page">
 
   <!-- NAV GLASS EDITORIAL -->
-  <header class="glass-nav">
-    <div class="nav-container">
-      <a href="index.html#top" class="brand">ANA PRIETO</a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="index.html#about">About</a>
-        <a href="index.html#case-studies">Projects</a>
-        <a href="index.html#contact">Contact</a>
-      </nav>
-    </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="index.html#top">Ana Prieto</a>
+    <nav aria-label="Main">
+      <a href="index.html#case-studies">Projects</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section
       class="case-hero-banner"
     >
-      <div class="case-hero-overlay"></div>
+      <canvas data-gallery="wemalo-dashboard" aria-hidden="true"></canvas>
 
       <div class="container case-hero-layout">
         <div class="case-hero-main">
@@ -64,10 +76,12 @@
           </div>
         </div>
 
+        <div class="case-stage"></div>
+
         <div class="case-hero-side">
           <aside class="case-hero-meta">
             <div class="case-hero-meta-block">
-              <h3>Role</h3>
+              <h2>Role</h2>
               <ul>
                 <li>UX/UI Design</li>
                 <li>Information Architecture</li>
@@ -75,11 +89,11 @@
               </ul>
             </div>
             <div class="case-hero-meta-block">
-              <h3>Timeline</h3>
+              <h2>Timeline</h2>
               <p>10 months · 2025</p>
             </div>
             <div class="case-hero-meta-block">
-              <h3>Tools</h3>
+              <h2>Tools</h2>
               <ul>
                 <li>Figma</li>
                 <li>Vuexy Template</li>

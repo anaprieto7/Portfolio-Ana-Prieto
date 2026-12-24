@@ -18,235 +18,111 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
-  <link rel="stylesheet" href="css/style-1.css" />
+  <meta name="theme-color" content="#07090c" />
+  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/home.css" />
+  <script>
+    // The 3D scene needs WebGL and is skipped with reduced motion. Still images take its place.
+    try {
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("scene");
+    } catch (e) {}
+  </script>
+  <script src="js/vendor/three-0.159.min.js" defer></script>
+  <script src="js/gallery.js" defer></script>
 </head>
 <body>
-  <div class="page">
-
-    <!-- HEADER MINIMAL -->
-<header class="glass-nav">
-  <div class="nav-container">
-    <a href="index.html#top" class="brand">ANA PRIETO</a>
-    <nav class="nav">
-      <a href="#about">About</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a href="#top">Ana Prieto</a>
+    <nav aria-label="Main">
       <a href="#case-studies">Projects</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
-  </div>
-</header>
+  </header>
 
-    <main>
+  <div class="backdrop"></div>
+  <canvas data-gallery="home" aria-hidden="true"></canvas>
 
-      <!-- HERO EDITORIAL -->
-      <section class="hero-editorial" aria-labelledby="hero-title">
-        <div class="container hero-inner">
-          <p class="eyebrow">Ana Prieto · Senior Product Designer</p>
-          <h1 id="hero-title">I make complex SaaS and operational tools easy to use.</h1>
-          <p class="hero-lede">
-            I design dashboards, warehouse systems and returns platforms, from research to frontend,
-            with a technical background that helps me work closely with developers.
-          </p>
-          <div class="hero-actions">
-            <a href="#case-studies" class="btn-primary">View projects</a>
-            <a href="#contact" class="btn-ghost">Get in touch</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- CASE STUDIES -->
-      <section id="case-studies" class="case-list" aria-label="Case studies">
-
-        <!-- CASE 01 -->
-     <article class="case-row">
-          <div class="container case-layout">
-            <div class="case-text">
-              <p class="case-eyebrow">Project - 01</p>
-              <h2 class="case-title">
-                Retoure24 <br /> Multi-store Returns Management
-              </h2>
-              <p class="case-meta">
-                2024–2025 · UX Research · Information Architecture · UI · Frontend
-              </p>
-              <p class="case-description">
-                One place to manage returns from several stores, with a clear status history for every return. Designed and built in React.
-              </p>
-              <a href="retoure24.html" class="btn-ghost" aria-label="View project: Retoure24">View project</a>
-            </div>
-
-            <figure class="case-media">
-              <img src="assets/retoure24/retoure24.webp" alt="Retoure24 dashboard preview" width="1600" height="990" />
-            </figure>
-          </div>
-        </article>
-      
-
-        <!-- CASE 02 -->
-                 <article class="case-row">
-          <div class="container case-layout">
-            <div class="case-text">
-              <p class="case-eyebrow">Project - 02</p>
-              <h2 class="case-title">
-                Handheld PWA <br />  Mobile Warehouse Operations
-              </h2>
-              <p class="case-meta">
-                2022 · UX Research · Information Architecture · UX/UI
-              </p>
-              <p class="case-description">
-                A scan-first mobile app for warehouse operators. In tests, time per scan dropped from 4.2s to 2.3s.
-              </p>
-              <a href="handheld.html" class="btn-ghost" aria-label="View project: Handheld PWA">View project</a>
-            </div>
-
-            <figure class="case-media">
-              <img src="assets/handheld/hero-mockup.webp" alt="Handheld PWA screens" width="668" height="845" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-        </article>
-
-        <!-- CASE 03 -->
-        <article class="case-row">
-          <div class="container case-layout">
-            <div class="case-text">
-              <p class="case-eyebrow">Project - 03</p>
-              <h2 class="case-title">
-                WEMALO Dashboard  <br /> B2B Client Portal
-              </h2>
-              <p class="case-meta">
-                2025 · UX/UI Design · Information Architecture
-              </p>
-              <p class="case-description">
-                Redesigning a client portal around roles and real tasks, with ~40% less time searching for information.
-              </p>
-              <a href="wemalo-dashboard.html" class="btn-ghost" aria-label="View project: WEMALO Dashboard">View project</a>
-            </div>
-
-            <figure class="case-media">
-              <img src="assets/wemalo-d/dashboard.webp" alt="WEMALO Dashboard overview" width="1600" height="1332" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-        </article>
-
-        <!-- CASE 04 -->
-        <article class="case-row">
-          <div class="container case-layout">
-            <div class="case-text">
-              <p class="case-eyebrow">Project - 04</p>
-              <h2 class="case-title">
-                WEMALO WMS  <br />  Warehouse Management System
-              </h2>
-              <p class="case-meta">
-                2023–2024 · UI Redesign · Design System · UX Improvements
-              </p>
-              <p class="case-description">
-                A dense warehouse system made easier to scan, with one consistent pattern for filters, tables and actions.
-              </p>
-              <a href="wemalo-wms.html" class="btn-ghost" aria-label="View project: WEMALO WMS">View project</a>
-            </div>
-
-            <figure class="case-media">
-              <img src="assets/wemalo-wms/wemalo-wms.webp" alt="WEMALO WMS interface preview" width="1600" height="1345" loading="lazy" decoding="async" />
-            </figure>
-          </div>
-        </article>
-
-      </section>
-
-      <!-- ABOUT -->
-<section id="about" class="about-row">
-  <div class="container about-layout-3">
-    <!-- Columna 1: label -->
-    <div class="about-col about-col-label">
-      <p class="section-label">About</p>
-    </div>
-
-    <!-- Columna 2: texto -->
-    <div class="about-col about-col-text">
-      <p>
-        I am a Senior Product Designer with an Engineering DNA. I thrive at the intersection of user-centered design and technical architecture.
-      </p>
-
-      <p>My mission is to simplify the complex.</p>
-      <p>
-        I specialize in data-intensive products where logic and usability must coexist. From Product Discovery to DesignOps, I help organizations build consistent, high-performing products. My technical background allows me to speak the same language as developers, ensuring a smooth Design-to-Code transition and fostering a culture of collaboration that drives real business impact.
-      </p>
-      <a href="https://www.behance.net/anaprieto-" target="_blank" rel="noopener noreferrer" class="btn-ghost">My previous projects</a>
-    </div>
-
-    <!-- Columna 3: imagen -->
-    <figure class="about-col about-photo">
-      <img src="assets/profile.webp" alt="Ana Prieto portrait" width="723" height="1247" loading="lazy" decoding="async" />
-    </figure>
-  </div>
-</section>
-
-
-      <!-- CONTACT -->
-      <section id="contact" class="about-row">
-        <div class="container about-layout-3">
-           <div class="about-col about-col-label">
-      <p class="section-label">Contact</p>
-    </div>
-          <div class="contact-content">
-            <h2 class="contact-title">Get in touch</h2>
-            <p>
-              Open to roles, collaborations or freelance projects related to
-              SaaS products, dashboards or operational tools.
-            </p>
-            <p class="contact-email">
-              <a href="mailto:prietoana0@gmail.com">prietoana0@gmail.com</a>
-            </p>
-            <div class="contact-links">
-              <a href="https://www.linkedin.com/in/ana-prieto-b45990212/" target="_blank" rel="noreferrer">LinkedIn</a>
-              <span>·</span>
-              <a href="https://www.behance.net/anaprieto-" target="_blank" rel="noreferrer">Behance</a>
-              <span>·</span>
-              <a href="https://dribbble.com/anaprieto" target="_blank" rel="noreferrer">Dribbble</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-    </main>
-
-    <footer class="site-footer-minimal">
-      <div class="container">
-        <p>© <span id="year"></span> Ana Prieto.</p>
+  <main id="main">
+    <section class="stop intro" id="top" data-stop>
+      <div>
+        <h1>I make complex SaaS and operational tools easy to use.</h1>
+        <p>Senior Product Designer. I design dashboards, warehouse systems and returns platforms, from research to frontend, with a technical background that helps me work closely with developers.</p>
       </div>
-    </footer>
-  </div>
+    </section>
 
-  <script>
-    // simple year
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-  <script>
-  const header = document.querySelector(".glass-nav");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 10) header.classList.add("scrolled");
-    else header.classList.remove("scrolled");
-  });
-</script>
+    <section class="stop project" id="case-studies" data-stop>
+      <div>
+        <p>Multi-store returns management, <span class="year">2024–2025</span></p>
+        <h2>Retoure24</h2>
+        <p>One place to manage returns from several stores, with a clear status history for every return. Designed and built in React.</p>
+        <p class="figure"><b>5+ stores</b><span>managed from a single interface</span></p>
+        <a class="button" href="retoure24.html" aria-label="Open case study: Retoure24">Open case study</a>
+      </div>
+      <img class="still" src="assets/scene/retoure24.webp" alt="Retoure24 dashboard comparing returns across four stores" width="1800" height="989" loading="lazy" decoding="async" />
+    </section>
 
+    <section class="stop project right" id="project-handheld" data-stop>
+      <div>
+        <p>Mobile warehouse operations, <span class="year">2022</span></p>
+        <h2>Handheld PWA</h2>
+        <p>A scan-first mobile app for warehouse operators, with immediate feedback at every step.</p>
+        <p class="figure"><b>4.2s to 2.3s</b><span>per scan, in tests with 5 operators</span></p>
+        <a class="button" href="handheld.html" aria-label="Open case study: Handheld PWA">Open case study</a>
+      </div>
+      <img class="still" src="assets/scene/handheld.webp" alt="Handheld PWA task menu on a phone" width="812" height="1400" loading="lazy" decoding="async" />
+    </section>
 
-<button class="back-to-top" aria-label="Back to top">
-  ↑
-</button>
+    <section class="stop project" id="project-wemalo-dashboard" data-stop>
+      <div>
+        <p>B2B client portal, <span class="year">2025</span></p>
+        <h2>WEMALO Dashboard</h2>
+        <p>Redesigning a client portal around roles and real tasks.</p>
+        <p class="figure"><b>~40%</b><span>less time searching for information</span></p>
+        <a class="button" href="wemalo-dashboard.html" aria-label="Open case study: WEMALO Dashboard">Open case study</a>
+      </div>
+      <img class="still" src="assets/scene/wemalo-dashboard.webp" alt="WEMALO client portal with order, picking and packing figures" width="1440" height="1024" loading="lazy" decoding="async" />
+    </section>
 
-<script>
-  const backToTop = document.querySelector(".back-to-top");
+    <section class="stop project right" id="project-wemalo-wms" data-stop>
+      <div>
+        <p>Warehouse management system, <span class="year">2023–2024</span></p>
+        <h2>WEMALO WMS</h2>
+        <p>A dense warehouse system made easier to scan, with one consistent pattern for filters, tables and actions.</p>
+        <p class="figure"><b>20–30%</b><span>less time to locate an order, estimated after prototype tests</span></p>
+        <a class="button" href="wemalo-wms.html" aria-label="Open case study: WEMALO WMS">Open case study</a>
+      </div>
+      <img class="still" src="assets/scene/wemalo-wms.webp" alt="WEMALO WMS list of outgoing orders" width="1440" height="1012" loading="lazy" decoding="async" />
+    </section>
 
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 400) {
-      backToTop.classList.add("visible");
-    } else {
-      backToTop.classList.remove("visible");
-    }
-  });
+    <section class="stop about" id="about" data-stop>
+      <div>
+        <h2>Senior Product Designer with an Engineering DNA</h2>
+        <p>My mission is to simplify the complex. I specialize in data-intensive products where logic and usability must coexist, from Product Discovery to DesignOps.</p>
+        <p>My technical background allows me to speak the same language as developers, ensuring a smooth Design-to-Code transition.</p>
+        <a class="text-link" href="https://www.behance.net/anaprieto-" target="_blank" rel="noopener noreferrer">My previous projects</a>
+      </div>
+      <img class="still" src="assets/scene/ana.webp" alt="Ana Prieto" width="723" height="1247" loading="lazy" decoding="async" />
+    </section>
 
-  backToTop.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-</script>
+    <section class="stop contact" id="contact" data-stop>
+      <div>
+        <h2>Get in touch</h2>
+        <p>Open to roles, collaborations or freelance projects related to SaaS products, dashboards or operational tools.</p>
+        <a class="mail" href="mailto:prietoana0@gmail.com">prietoana0@gmail.com</a>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/ana-prieto-b45990212/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://www.behance.net/anaprieto-" target="_blank" rel="noopener noreferrer">Behance</a></li>
+          <li><a href="https://dribbble.com/anaprieto" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+        </ul>
+        <small>© <span id="year">2026</span> Ana Prieto</small>
+      </div>
+    </section>
+  </main>
 
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
