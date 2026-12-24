@@ -118,17 +118,73 @@ if (projectsGrid) {
     projectsGrid.appendChild(card);
   });
 }
-// Smooth scroll for internal links
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Smooth scroll for internal links. Opens the collapsed detail of the target section.
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", function (e) {
+    const target = document.getElementById(this.getAttribute("href").substring(1));
+    if (!target) return;
     e.preventDefault();
-    const targetId = this.getAttribute("href").substring(1);
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    }
+
+    const outer = target.closest("details");
+    if (outer) outer.open = true;
+    const own = target.querySelector(target.matches("article") ? ".case-more" : ".section-header + .case-more");
+    if (own) own.open = true;
+
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   });
 });
+
+// Case navigation: mark the section being read
+const sectionLinks = [...document.querySelectorAll(".case-sections-nav a")];
+
+if (sectionLinks.length && "IntersectionObserver" in window) {
+  const list = document.querySelector(".case-sections-nav ul");
+
+  const setActive = (id) => {
+    sectionLinks.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("active", active);
+      if (active) {
+        link.setAttribute("aria-current", "true");
+        list.scrollLeft = link.offsetLeft - list.offsetLeft - 24;
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setActive(entry.target.id);
+      });
+    },
+    { rootMargin: "-25% 0px -70% 0px" }
+  );
+
+  sectionLinks.forEach((link) => {
+    const target = document.getElementById(link.getAttribute("href").substring(1));
+    if (target) sectionObserver.observe(target);
+  });
+}
+
+// Videos load and play only while they are on screen
+const autoVideos = document.querySelectorAll("video[data-autoplay]");
+
+if (autoVideos.length && "IntersectionObserver" in window && !reduceMotion) {
+  const videoObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (isIntersecting) target.play().catch(() => {});
+        else target.pause();
+      });
+    },
+    { threshold: 0.35 }
+  );
+  autoVideos.forEach((video) => videoObserver.observe(video));
+}
 
 // Back to top button
 const backToTopBtn = document.querySelector(".back-to-top");
@@ -254,6 +310,27 @@ if (cursorGlow) {
   const imgEl = lightbox.querySelector(".lightbox__img");
   const videoEl = lightbox.querySelector(".lightbox__video");
   const captionEl = lightbox.querySelector(".lightbox__caption");
+  const closeBtn = lightbox.querySelector(".lightbox__close");
+  let lastFocused = null;
+
+  lightbox.setAttribute("role", "dialog");
+  lightbox.setAttribute("aria-modal", "true");
+  lightbox.setAttribute("aria-label", "Image viewer");
+
+  // Zoom: fit to screen or full size
+  const zoomBtn = document.createElement("button");
+  zoomBtn.type = "button";
+  zoomBtn.className = "lightbox__zoom";
+  lightbox.querySelector(".lightbox__media-wrap").before(zoomBtn);
+
+  function setZoom(on) {
+    lightbox.classList.toggle("is-zoomed", on);
+    zoomBtn.textContent = on ? "Fit to screen" : "View full size";
+  }
+
+  const toggleZoom = () => setZoom(!lightbox.classList.contains("is-zoomed"));
+  zoomBtn.addEventListener("click", toggleZoom);
+  imgEl.addEventListener("click", toggleZoom);
 
   function openLightboxFromElement(el) {
     const isVideo = el.tagName.toLowerCase() === "video" || el.src.endsWith(".mp4");
@@ -275,19 +352,33 @@ if (cursorGlow) {
       imgEl.alt = alt;
     }
 
+    setZoom(false);
+    zoomBtn.hidden = isVideo;
     captionEl.textContent = alt;
+    lastFocused = el;
     lightbox.classList.add("open");
+    closeBtn.focus();
   }
 
   function closeLightbox() {
     lightbox.classList.remove("open");
     // Pausar vídeo si estaba abierto
     videoEl.pause();
+    if (lastFocused) lastFocused.focus();
   }
 
   // Click en imágenes y vídeos dentro de media-card
   document.querySelectorAll(".media-card img, .media-card video").forEach((el) => {
+    el.tabIndex = 0;
+    el.setAttribute("role", "button");
+    el.setAttribute("aria-label", `Enlarge: ${el.getAttribute("alt") || el.closest("figure")?.querySelector("figcaption strong")?.textContent || "video"}`);
     el.addEventListener("click", () => openLightboxFromElement(el));
+    el.addEventListener("keydown", (evt) => {
+      if (evt.key === "Enter" || evt.key === " ") {
+        evt.preventDefault();
+        openLightboxFromElement(el);
+      }
+    });
   });
 
   // Cerrar por backdrop o botón
@@ -297,8 +388,12 @@ if (cursorGlow) {
     }
   });
 
-  // Cerrar con ESC
+  // Cerrar con ESC y mantener el foco dentro
   document.addEventListener("keydown", (evt) => {
+    if (evt.key === "Tab" && lightbox.classList.contains("open") && videoEl.style.display !== "block") {
+      evt.preventDefault();
+      (document.activeElement === closeBtn ? zoomBtn : closeBtn).focus();
+    }
     if (evt.key === "Escape" && lightbox.classList.contains("open")) {
       closeLightbox();
     }

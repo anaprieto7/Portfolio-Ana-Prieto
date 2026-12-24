@@ -9,6 +9,16 @@
     content="Case study: WEMALO Dashboard — redesign of the B2B client portal for merchants and warehouse managers within the WEMALO ecosystem."
   />
   <!-- CSS editorial para case studies -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WEMALO Dashboard: B2B client portal" />
+  <meta property="og:description" content="A client portal redesigned around roles and real tasks. UX/UI design and information architecture." />
+  <meta property="og:url" content="https://ana-prieto-portfolio.netlify.app/wemalo-dashboard.html" />
+  <meta property="og:image" content="https://ana-prieto-portfolio.netlify.app/assets/social/wemalo-dashboard.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
   <link rel="stylesheet" href="css/case-study.css" />
 </head>
 <body id="top" class="page">
@@ -29,7 +39,6 @@
     <!-- HERO -->
     <section
       class="case-hero-banner"
-      style="--case-hero-bg: url('assets/wemalo-d/dashboard-.png')"
     >
       <div class="case-hero-overlay"></div>
 
@@ -86,17 +95,48 @@
     <section class="case-hero-mockup">
   <div class="container">
     <figure class="mockup-browser">
-      <img src="assets/wemalo-d/dashboard-.png" alt="Retoure24 dashboard" />
+      <img src="assets/wemalo-d/dashboard.webp" alt="WEMALO Dashboard orders overview" width="1600" height="1332" />
     </figure>
   </div>
 </section>
+    <!-- SUMMARY -->
+    <section class="section" id="summary">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>The project in short</h2>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Problem</h3>
+            <p>Every role saw the same screens, with repeated information and a navigation that didn’t match how each person works.</p>
+          </article>
+          <article class="summary-card">
+            <h3>My role</h3>
+            <p>UX/UI design, information architecture and interaction design. 10 months, 2025.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Three key decisions</h3>
+            <ol>
+            <li><strong>A dashboard for each role.</strong> Admins and merchants see the figures and modules they need.</li>
+            <li><strong>Navigation built around tasks.</strong> Orders, inbound and inventory, instead of database entities.</li>
+            <li><strong>Actions where decisions happen.</strong> People act on an order from the table, without jumping between pages.</li>
+            </ol>
+          </article>
+          <article class="summary-card summary-card--wide summary-card--result">
+            <h3>Result</h3>
+            <p>~40% less time searching for information, and core flows reduced from 5 steps to 4.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
 <!-- CASE STUDY NAVIGATION -->
-<nav class="case-sections-nav">
+<nav class="case-sections-nav" aria-label="Case study sections">
   <ul>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#roles">Roles & Users</a></li>
     <li><a href="#process">Process</a></li>
-    <li><a href="#analysis">Analisys</a></li>
+    <li><a href="#analysis">Analysis</a></li>
     <li><a href="#solution">Solution</a></li>
     <li><a href="#before">Before & After</a></li>
     <li><a href="#implementation">Implementation</a></li>
@@ -117,7 +157,7 @@
             <h3>Overview</h3>
             <p>
               WEMALO Dashboard is the external interface for clients of the WEMALO ecosystem.
-              It gives merchants and warehouse managers visibility over inventoryand orders, without exposing the internal WMS complexity.
+              It gives merchants and warehouse managers visibility over inventory and orders, without exposing the internal WMS complexity.
             </p>
             <p>
               The challenge was not to add more features, but to <strong>make the existing
@@ -185,9 +225,9 @@
               orders.
             </p>
             <ul class="case-bullets">
-              <li>Needs clear views of stock, orders.</li>
+              <li>Needs clear views of stock and orders.</li>
               <li>Focuses on product health and end-customer impact.</li>
-              <li>Wants simple flows for create inbound Orders</li>
+              <li>Wants simple flows to create inbound orders.</li>
             </ul>
           </article>
         </div>
@@ -206,6 +246,9 @@
           <h2>Process</h2>
           <p>From IA audit to role-based flows and UI refinements.</p>
         </header>
+        <details class="case-more">
+          <summary>See the four steps</summary>
+          <div class="case-more__body">
 
         <div class="process-grid">
           <!-- STEP 1 -->
@@ -280,6 +323,8 @@
             </ul>
           </article>
         </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -291,36 +336,41 @@
           <h2>Information architecture & current state</h2>
           <p>Making sense of what existed before changing it.</p>
         </header>
+        <details class="case-more">
+          <summary>See the diagrams</summary>
+          <div class="case-more__body">
 
-        <div class="media-grid">
+        <div class="media-grid media-grid--2">
           <figure class="media-card">
-            <img src="assets/wemalo-d/ai-propouse.png" alt="Current IA – Admin panel" />
+            <img src="assets/wemalo-d/ai-propouse.webp" alt="Current IA – Admin panel" width="1692" height="902" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Current IA — Admin panel</strong><br />
               Mindmap of existing navigation, modules and redundancies.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/mindmap-admin.png" alt="mindmap-admin" />
+            <img src="assets/wemalo-d/mindmap-admin.webp" alt="Mind map of the Admin navigation" width="2400" height="1124" loading="lazy" decoding="async" />
             <figcaption>
-              Mind map Admin.
+              Mind map: Admin.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/mindmap-client.png" alt="mindmap-client" />
+            <img src="assets/wemalo-d/mindmap-client.webp" alt="Mind map of the Client navigation" width="2400" height="1257" loading="lazy" decoding="async" />
             <figcaption>
-              Mind map Client
+              Mind map: Client.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/role-based -navigation.png" alt="Role based navigation" />
+            <img src="assets/wemalo-d/role-based-navigation.webp" alt="Role based navigation" width="1678" height="486" loading="lazy" decoding="async" />
             <figcaption>
-              relationships between roles. 
+              Relationships between roles.
             </figcaption>
           </figure>
         </div>
 
 
+        </div>
+        </details>
       </div>
     </section>
 
@@ -404,7 +454,7 @@
             <span class="counter-label">Steps</span>
             <span class="counter-from" data-counter-from>5</span>
             <span class="counter-arrow">→</span>
-            <span class="counter-to" data-counter-to>3</span>
+            <span class="counter-to" data-counter-to>4</span>
           </div>
         </header>
 
@@ -477,7 +527,7 @@
             <span class="counter-label">Steps</span>
             <span class="counter-from" data-counter-from>5</span>
             <span class="counter-arrow">→</span>
-            <span class="counter-to" data-counter-to>3</span>
+            <span class="counter-to" data-counter-to>4</span>
           </div>
         </header>
 
@@ -548,7 +598,7 @@
             <span class="counter-label">Steps</span>
             <span class="counter-from" data-counter-from>5</span>
             <span class="counter-arrow">→</span>
-            <span class="counter-to" data-counter-to>3</span>
+            <span class="counter-to" data-counter-to>4</span>
           </div>
         </header>
 
@@ -603,32 +653,32 @@
           <p>From generic, flat screens to role-based dashboards and clean tables.</p>
         </header>
 
-        <div class="media-grid">
+        <div class="media-grid media-grid--2">
           <figure class="media-card">
-            <img src="assets/wemalo-d/dashboard-before.png" alt="Before dashboard redesign" />
+            <img src="assets/wemalo-d/dashboard-before.webp" alt="Before dashboard redesign" width="2400" height="1466" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Before</strong><br />
               Generic dashboard without clear priorities or role differentiation.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/Dashboard-after.png" alt="After dashboard redesign" />
+            <img src="assets/wemalo-d/dashboard-after.webp" alt="After dashboard redesign" width="1440" height="1024" loading="lazy" decoding="async" />
             <figcaption>
               <strong>After</strong><br />
               Clean layout, KPIs and modules tailored to each user type.
             </figcaption>
           </figure>
         </div>
-                <div class="media-grid">
+                <div class="media-grid media-grid--2">
           <figure class="media-card">
-            <img src="assets/wemalo-d/orders-before.png" alt="Before dashboard redesign" />
+            <img src="assets/wemalo-d/orders-before.webp" alt="Order detail before the redesign" width="2400" height="2019" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Before</strong><br />
-              A fragmented order detail experience with with shares that did not belong to the order's status, duplicated information and high cognitive load. Users had to scan multiple sections and switch context to understand the state and decide next steps.
+              A fragmented order detail experience with sections that did not belong to the order's status, duplicated information and high cognitive load. Users had to scan multiple sections and switch context to understand the state and decide next steps.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/orders-after.png" alt="After dashboard redesign" />
+            <img src="assets/wemalo-d/orders-after.webp" alt="Order detail after the redesign" width="2400" height="2345" loading="lazy" decoding="async" />
             <figcaption>
               <strong>After</strong><br />
               A consolidated, action-oriented order detail view where status, actions and context live in one place. Primary actions are visible, information is grouped by relevance, and users can decide and act without leaving the screen.
@@ -638,21 +688,21 @@
 
         <div class="media-grid" style="margin-top: 1.6rem;">
           <figure class="media-card">
-            <img src="assets/wemalo-d/orders-screen.png" alt="Orders screen" />
+            <img src="assets/wemalo-d/orders-screen.webp" alt="Orders screen" width="2400" height="2002" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Orders</strong><br />
               Tables structured by decision priority and status.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/inventory-list.png" alt="Inventory List" />
+            <img src="assets/wemalo-d/inventory-list.webp" alt="Inventory List" width="2223" height="2400" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Inventory List</strong><br />
               Stock views aligned with what merchants and admins care about most.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-d/inventory-insight.png" alt="Inventory Insight" />
+            <img src="assets/wemalo-d/inventory-insight.webp" alt="Inventory Insight" width="2343" height="2400" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Inventory Insight</strong><br />
               Insights of stock health and actions needed.
@@ -671,9 +721,9 @@
               <li>State-driven UI logic</li>
               <li>Role-dependent navigation structure</li>
               <li>Responsive implementation</li>
-              <li>HTML - CSS - Javascript - Tailwind</li>
+              <li>HTML, CSS, JavaScript and Tailwind</li>
             </ul>
-            <h3><br />View live interfaces here: <a href="https://wemalo-dashboard.netlify.app/" target="_blank">WEMALO Dashboard</a></h3>
+            <h3><br />View live interfaces here: <a href="https://wemalo-dashboard.netlify.app/" target="_blank" rel="noopener noreferrer">WEMALO Dashboard</a></h3>
         </header>
         <div class="figma-embed-wrapper">
           <div class="browser-mockup">
@@ -689,7 +739,7 @@
             </div>
 
             <div class="browser-mockup-body">
-              <iframe
+              <iframe loading="lazy"
                 title="WEMALO Dashboard – IA"
                 src="https://dashboard-wemalo.netlify.app/starter-kit/ltr/vertical-menu-template-semi-dark/ordersadmin"
                 allowfullscreen
@@ -711,9 +761,9 @@
             WEMALO client portal.
           </p>
           <ul class="case-bullets">
-            <li>~45% reduction in average information search time.</li>
+            <li>~40% reduction in average information search time.</li>
             <li>Order creation flows reduced from 5 steps to 4.</li>
-            <li>Higher task success rate during usability walkthroughs, users completed flows without requesting clarification</li>
+            <li>Higher task success rate during usability walkthroughs, users completed flows without requesting clarification.</li>
           </ul>
         </article>
 
@@ -824,21 +874,5 @@
   </div>
 </div>
   <script src="js/main.js"></script>
-    <script>
-  // Scroll suave
-  document.querySelectorAll('.case-sections-nav a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      const offset = target.offsetTop - 90; // espacio del header
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-
-      document.querySelectorAll('.case-sections-nav a')
-        .forEach(a => a.classList.remove('active'));
-
-      link.classList.add('active');
-    });
-  });
-</script>
 </body>
 </html>

@@ -2,12 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Ana Prieto – Product & UX Design</title>
+  <title>Ana Prieto · Senior Product Designer for SaaS and operational tools</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta
     name="description"
-    content="The product design work of Ana Prieto – UX/UI Designer & frontend–minded product builder focused on SaaS, dashboards and operational tools."
+    content="Ana Prieto, Senior Product Designer. I make complex SaaS and operational tools easy to use, from research to frontend."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ana Prieto · Senior Product Designer" />
+  <meta property="og:description" content="I make complex SaaS and operational tools easy to use, from research to frontend." />
+  <meta property="og:url" content="https://ana-prieto-portfolio.netlify.app/" />
+  <meta property="og:image" content="https://ana-prieto-portfolio.netlify.app/assets/social/index.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
   <link rel="stylesheet" href="css/style-1.css" />
 </head>
 <body>
@@ -30,12 +40,16 @@
       <!-- HERO EDITORIAL -->
       <section class="hero-editorial" aria-labelledby="hero-title">
         <div class="container hero-inner">
-          <p class="eyebrow">Product & UX Design</p>
-          <h1 id="hero-title">
-            The product design work
-            of <br /> Ana Prieto.
-          </h1>
-          <p>Senior Product Designer with an Engineering DNA.</p>
+          <p class="eyebrow">Ana Prieto · Senior Product Designer</p>
+          <h1 id="hero-title">I make complex SaaS and operational tools easy to use.</h1>
+          <p class="hero-lede">
+            I design dashboards, warehouse systems and returns platforms, from research to frontend,
+            with a technical background that helps me work closely with developers.
+          </p>
+          <div class="hero-actions">
+            <a href="#case-studies" class="btn-primary">View projects</a>
+            <a href="#contact" class="btn-ghost">Get in touch</a>
+          </div>
         </div>
       </section>
 
@@ -43,34 +57,10 @@
       <section id="case-studies" class="case-list" aria-label="Case studies">
 
         <!-- CASE 01 -->
-                 <article class="case-row">
-          <div class="container case-layout">
-            <div class="case-text">
-              <p class="case-eyebrow">Project - 01</p>
-              <h2 class="case-title">
-                Handheld PWA <br />  Mobile Warehouse Operations
-              </h2>
-              <p class="case-meta">
-                2022 · UX Research · Information Architecture · UX/UI
-              </p>
-              <p class="case-description">
-                Mobile Efficiency in Demanding Environments: Developing a Progressive Web App (PWA) focused on error reduction and high-speed interaction for operative on-site logistics.
-              </p>
-              <a href="handheld.html" class="btn-ghost">View Project</a>
-            </div>
-
-            <figure class="case-media">
-              <img src="assets/handheld/hero-mockup.png" alt="Handheld PWA screens" />
-            </figure>
-          </div>
-        </article>
-      
-
-        <!-- CASE 02 -->
      <article class="case-row">
           <div class="container case-layout">
             <div class="case-text">
-              <p class="case-eyebrow">Project - 02</p>
+              <p class="case-eyebrow">Project - 01</p>
               <h2 class="case-title">
                 Retoure24 <br /> Multi-store Returns Management
               </h2>
@@ -78,13 +68,37 @@
                 2024–2025 · UX Research · Information Architecture · UI · Frontend
               </p>
               <p class="case-description">
-                End-to-End SaaS Orchestration: Designing a multi-shop returns platform by transforming complex business rules and regulatory requirements into a seamless, user-centered return flow.
+                One place to manage returns from several stores, with a clear status history for every return. Designed and built in React.
               </p>
-              <a href="retoure24.html" class="btn-ghost">View Project</a>
+              <a href="retoure24.html" class="btn-ghost" aria-label="View project: Retoure24">View project</a>
             </div>
 
             <figure class="case-media">
-              <img src="assets/retoure24/retoure24.png" alt="Retoure24 dashboard preview" />
+              <img src="assets/retoure24/retoure24.webp" alt="Retoure24 dashboard preview" width="1600" height="990" />
+            </figure>
+          </div>
+        </article>
+      
+
+        <!-- CASE 02 -->
+                 <article class="case-row">
+          <div class="container case-layout">
+            <div class="case-text">
+              <p class="case-eyebrow">Project - 02</p>
+              <h2 class="case-title">
+                Handheld PWA <br />  Mobile Warehouse Operations
+              </h2>
+              <p class="case-meta">
+                2022 · UX Research · Information Architecture · UX/UI
+              </p>
+              <p class="case-description">
+                A scan-first mobile app for warehouse operators. In tests, time per scan dropped from 4.2s to 2.3s.
+              </p>
+              <a href="handheld.html" class="btn-ghost" aria-label="View project: Handheld PWA">View project</a>
+            </div>
+
+            <figure class="case-media">
+              <img src="assets/handheld/hero-mockup.webp" alt="Handheld PWA screens" width="668" height="845" loading="lazy" decoding="async" />
             </figure>
           </div>
         </article>
@@ -101,13 +115,13 @@
                 2025 · UX/UI Design · Information Architecture
               </p>
               <p class="case-description">
-                Optimizing Data-Intensive Workflows: Redesigning a Warehouse Management System to increase data discoverability by 40% through enhanced Information Architecture and scalable dashboard logic.
+                Redesigning a client portal around roles and real tasks, with ~40% less time searching for information.
               </p>
-              <a href="wemalo-dashboard.html" class="btn-ghost">View Project</a>
+              <a href="wemalo-dashboard.html" class="btn-ghost" aria-label="View project: WEMALO Dashboard">View project</a>
             </div>
 
             <figure class="case-media">
-              <img src="assets/wemalo-d/dashboard-.png" alt="WEMALO Dashboard overview" />
+              <img src="assets/wemalo-d/dashboard.webp" alt="WEMALO Dashboard overview" width="1600" height="1332" loading="lazy" decoding="async" />
             </figure>
           </div>
         </article>
@@ -124,13 +138,13 @@
                 2023–2024 · UI Redesign · Design System · UX Improvements
               </p>
               <p class="case-description">
-                Streamlining Critical Operations: Enhancing core warehouse processes (Picking, Packing, Inventory) by reducing cognitive load and operational friction through iterative prototyping and usability testing.
+                A dense warehouse system made easier to scan, with one consistent pattern for filters, tables and actions.
               </p>
-              <a href="wemalo-wms.html" class="btn-ghost">View Project</a>
+              <a href="wemalo-wms.html" class="btn-ghost" aria-label="View project: WEMALO WMS">View project</a>
             </div>
 
             <figure class="case-media">
-              <img src="assets/wemalo-wms/wemalo-wms.png" alt="WEMALO WMS interface preview" />
+              <img src="assets/wemalo-wms/wemalo-wms.webp" alt="WEMALO WMS interface preview" width="1600" height="1345" loading="lazy" decoding="async" />
             </figure>
           </div>
         </article>
@@ -155,12 +169,12 @@
       <p>
         I specialize in data-intensive products where logic and usability must coexist. From Product Discovery to DesignOps, I help organizations build consistent, high-performing products. My technical background allows me to speak the same language as developers, ensuring a smooth Design-to-Code transition and fostering a culture of collaboration that drives real business impact.
       </p>
-      <a href="https://www.behance.net/anaprieto-" target="_blank" rel="noopener noreferrer" class="btn-ghost">My previous projects </a>
+      <a href="https://www.behance.net/anaprieto-" target="_blank" rel="noopener noreferrer" class="btn-ghost">My previous projects</a>
     </div>
 
     <!-- Columna 3: imagen -->
     <figure class="about-col about-photo">
-      <img src="assets/profile.jpg" alt="Ana Prieto portrait" />
+      <img src="assets/profile.webp" alt="Ana Prieto portrait" width="723" height="1247" loading="lazy" decoding="async" />
     </figure>
   </div>
 </section>

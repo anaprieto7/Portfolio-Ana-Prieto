@@ -9,10 +9,11 @@
   --border-strong: #c7c3b7;
 
   --text-main: #151515;
-  --text-subtle: #77736a;
-  --text-soft: #a39c90;
+  --text-subtle: #625e56;
+  --text-soft: #6c675d;
 
   --accent: #c7923e;
+  --accent-text: #85570f; /* accent legible en texto */
   --accent-soft: rgba(199, 146, 62, 0.12);
 
   --max-width: 1040px;
@@ -375,7 +376,7 @@ section-label {
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 
@@ -1049,7 +1050,6 @@ section-label {
     max-width: 220px;
   }
 }
-ç
 
 /* ================================ */
 /*   MOBILE VISUAL DESIGN SYSTEM    */
@@ -1909,7 +1909,7 @@ section-label {
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.75rem;
-  color: var(--accent);
+  color: var(--accent-text);
   letter-spacing: .08em;
 }
 
@@ -2103,7 +2103,7 @@ section-label {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent);
+  color: var(--accent-text);
   white-space: nowrap;
 }
 
@@ -2187,7 +2187,7 @@ section-label {
   left: 0;
   top: 0;
   font-size: 0.8rem;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Tiny badges row */
@@ -2244,7 +2244,7 @@ section-label {
 }
 
 .insights-list li strong {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* =========================
@@ -2280,7 +2280,7 @@ section-label {
 
 .diagram-step.highlight {
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -2714,7 +2714,7 @@ section-label {
 .exec-icon {
   width: 18px;
   height: 18px;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.9;
   margin-top: 0.15rem;
 }
@@ -2754,7 +2754,7 @@ section-label {
   border-radius: 999px;
   border: 1px solid var(--border-soft);
   background: rgba(255,255,255,0.7);
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -2786,7 +2786,7 @@ section-label {
   left: 0;
   top: 0.05rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.95;
 }
 
@@ -2797,7 +2797,7 @@ section-label {
   left: 0.15rem;
   top: -0.05rem;
   font-size: 1.2rem;
-  color: var(--accent);
+  color: var(--accent-text);
   opacity: 0.75;
 }
 
@@ -2858,7 +2858,7 @@ section-label {
 
 /* Highlight */
 .insight-item strong {
-  color: var(--accent, #c7923e);
+  color: var(--accent-text);
   font-weight: 600;
 }
 
@@ -2923,7 +2923,7 @@ section-label {
 
 .decision-tradeoff {
   font-size: 0.9rem;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.75rem;
   font-weight: 500;
 }
@@ -2972,7 +2972,7 @@ section-label {
   align-items: center;
   justify-content: center;
   font-size: 2rem;
-  color: var(--accent);
+  color: var(--accent-text);
   padding-top: 3rem;
 }
 
@@ -3485,7 +3485,7 @@ section-label {
 }
 
 .counter-arrow{
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Where it improved */
@@ -3607,7 +3607,7 @@ section-label {
 }
 
 .flow-steps-counter .counter-arrow {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 /* Rows */
@@ -3731,7 +3731,7 @@ section-label {
 .step-icon {
   width: 22px;
   height: 22px;
-  color: var(--accent); /* IMPORTANT: this drives SVG via currentColor */
+  color: var(--accent-text); /* IMPORTANT: this drives SVG via currentColor */
 }
 
 .step-label {
@@ -3828,7 +3828,7 @@ section-label {
 /* AFTER: acento visual suave */
 .flow-after .step-label {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(255,255,255,0.98);
 }
 .section-alt .flow-after .step-label {
@@ -3872,7 +3872,7 @@ section-label {
 
 .pipeline-step-label--after {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
   background: rgba(255,255,255,0.98);
 }
 .section-alt .pipeline-step-label--after {
@@ -4237,7 +4237,7 @@ section-label {
 .metric-number {
   font-size: 2.2rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-text);
   margin: 0 0 0.3rem 0;
   line-height: 1;
 }
@@ -4348,7 +4348,7 @@ section-label {
 
 .dependency-layout {
   display: grid;
-  grid-template-columns: 60% 40%;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: 40px;
   align-items: start;
 }
@@ -4374,4 +4374,356 @@ section-label {
 
 .case-principle-block h4 {
   margin: 1rem 0 0.5rem;
+}
+
+/* =========================
+   RESUMEN DEL CASO
+   ========================= */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.summary-card {
+  background: #fff;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+}
+
+.summary-card--wide {
+  grid-column: 1 / -1;
+}
+
+.summary-card h3 {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.summary-card p {
+  margin: 0;
+}
+
+.summary-card ol {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.6rem;
+  line-height: 1.6;
+}
+
+.summary-card--result {
+  background: var(--accent-soft);
+  border-color: rgba(199, 146, 62, 0.35);
+}
+
+.summary-card--result p {
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+/* =========================
+   DETALLE PLEGABLE
+   ========================= */
+
+.case-more > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  font-size: 0.95rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.case-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.case-more > summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.case-more[open] > summary::after {
+  content: "\2212";
+}
+
+.case-more > summary:hover {
+  border-color: var(--accent-text);
+}
+
+.case-more__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding-top: 1.8rem;
+}
+
+.case-more__body--text {
+  gap: 0.6rem;
+}
+
+/* =========================
+   IMÁGENES Y DIAGRAMAS
+   ========================= */
+
+img {
+  height: auto;
+}
+
+.media-card,
+.showcase-item,
+.mockup-browser {
+  margin-inline: 0;
+}
+
+.mockup-browser {
+  margin-inline: auto;
+}
+
+.media-card,
+.showcase-item {
+  margin-block: 0;
+}
+
+.media-grid {
+  align-items: start;
+}
+
+.media-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Los diagramas muy altos muestran su inicio; al hacer clic se ven completos */
+.media-grid--2 .media-card img,
+.diagram-frame img,
+.diagram-item > img {
+  max-height: 440px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.diagram-frame {
+  height: auto;
+  aspect-ratio: auto;
+  overflow: hidden;
+  align-items: flex-start;
+}
+
+.visual-system .media-card {
+  max-width: none;
+  width: 100%;
+}
+
+.section-alt .persona-card figcaption {
+  color: #d8d4cb;
+}
+
+/* Lightbox con zoom */
+.lightbox__content {
+  max-width: min(1400px, 100%);
+}
+
+.lightbox__media-wrap {
+  max-height: calc(100vh - 8rem);
+  overflow: auto;
+}
+
+.lightbox__img {
+  max-height: calc(100vh - 8rem);
+  background: #fff;
+  cursor: zoom-in;
+}
+
+.lightbox.is-zoomed .lightbox__media-wrap {
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.lightbox.is-zoomed .lightbox__img {
+  flex: none;
+  max-width: none;
+  max-height: none;
+  border-radius: 0;
+  cursor: zoom-out;
+}
+
+.lightbox__zoom {
+  min-height: 40px;
+  margin-bottom: 0.6rem;
+  padding: 0.4rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.lightbox__close {
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  background: #000;
+  z-index: 2;
+}
+
+/* =========================
+   NAVEGACIÓN DEL CASO
+   ========================= */
+
+.case-hero-main .btn-ghost {
+  margin-bottom: 1.2rem;
+}
+
+section,
+article[id],
+header[id] {
+  scroll-margin-top: 130px;
+}
+
+.case-sections-nav {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.case-sections-nav ul {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.case-sections-nav ul::-webkit-scrollbar {
+  display: none;
+}
+
+.case-sections-nav a {
+  display: block;
+  font-size: 14px;
+  color: #555;
+}
+
+/* =========================
+   MÓVIL
+   ========================= */
+
+@media (max-width: 768px) {
+  .glass-nav {
+    position: relative;
+  }
+
+  .nav-container {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .nav {
+    gap: 0.9rem;
+  }
+
+  .nav a,
+  .nav a:hover {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .case-sections-nav {
+    top: 0;
+    padding: 6px 0;
+  }
+
+  .case-sections-nav ul {
+    padding: 0 12px;
+  }
+
+  .case-sections-nav a {
+    padding: 10px 10px;
+  }
+
+  section,
+  article[id],
+  header[id] {
+    scroll-margin-top: 64px;
+  }
+
+  .summary-grid,
+  .media-grid--2,
+  .diagram-stack,
+  .dependency-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Los pasos Before / After se leen en vertical, sin cortes */
+  .pipeline-canvas {
+    height: auto;
+    overflow: visible;
+  }
+
+  .pipeline-lines {
+    display: none;
+  }
+
+  .pipeline-steps {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+    padding: 0.9rem;
+  }
+
+  .pipeline-step {
+    flex-direction: row;
+    justify-self: start;
+    gap: 0.8rem;
+  }
+
+  .step-label {
+    margin-top: 0;
+    max-width: none;
+    white-space: normal;
+    text-align: left;
+  }
+}
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
