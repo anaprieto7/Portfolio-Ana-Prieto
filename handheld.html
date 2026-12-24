@@ -8,6 +8,15 @@
     name="description"
     content="Case study: Handheld PWA — a mobile experience for warehouse operators in the WEMALO ecosystem. UX research, IA and UX/UI design by Ana Prieto."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Handheld PWA: mobile warehouse operations" />
+  <meta property="og:description" content="A scan-first mobile app for warehouse operators. UX research, information architecture and UX/UI design." />
+  <meta property="og:image" content="assets/social/handheld.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
   <link rel="stylesheet" href="css/case-study.css" />
 </head>
 <body>
@@ -83,13 +92,44 @@
   </div>
 </section>
 <section class="hero-full-image">
-  <img src="assets/handheld/Handheld-img.png" alt="Handheld PWA in real warehouse" />
+  <img src="assets/handheld/handheld-img.webp" alt="Handheld PWA in real warehouse" width="1920" height="1228" />
 </section>
 
   <!-- CASE STUDY CONTENT -->
 
+    <!-- SUMMARY -->
+    <section class="section" id="summary">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>The project in short</h2>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Problem</h3>
+            <p>Operators had to walk back to fixed desktop stations to register every movement, which made daily tasks slow and error-prone.</p>
+          </article>
+          <article class="summary-card">
+            <h3>My role</h3>
+            <p>UX research, information architecture and UX/UI design. 8 months, 2022.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Three key decisions</h3>
+            <ol>
+            <li><strong>Scan the location before the product.</strong> The interface enforces WEMALO’s core rule, so nobody has to remember it.</li>
+            <li><strong>Color, sound and vibration instead of instructions.</strong> Green means continue, red means stop.</li>
+            <li><strong>Booking without an incoming order.</strong> A new flow, added after testing revealed a daily workaround.</li>
+            </ol>
+          </article>
+          <article class="summary-card summary-card--wide summary-card--result">
+            <h3>Result</h3>
+            <p>In tests with 5 operators, time per scan dropped from 4.2s to 2.3s and sequence errors dropped to 0.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- CASE STUDY NAVIGATION -->
-<nav class="case-sections-nav">
+<nav class="case-sections-nav" aria-label="Case study sections">
   <ul>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#understanding">Understanding the problem</a></li>
@@ -266,9 +306,8 @@
       </div>
     </section>
 
-</section>
 <section class="hero-full-image">
-  <img src="assets/handheld/context/Synerlogicsjpg.jpg" alt="Desktop-only warehouse workflow before Handheld" />
+  <img src="assets/handheld/context/synerlogicsjpg.webp" alt="Desktop-only warehouse workflow before Handheld" width="2000" height="1333" loading="lazy" decoding="async" />
 </section>
     <!-- USER PERSONAS -->
 
@@ -282,6 +321,9 @@
         usability and onboarding.
       </p>
     </header>
+        <details class="case-more">
+          <summary>Meet the three personas</summary>
+          <div class="case-more__body">
 
     <div class="persona-carousel">
       <button class="persona-arrow persona-arrow--left" type="button" aria-label="Previous persona">
@@ -468,7 +510,9 @@
         →
       </button>
     </div>
-  </div>
+    </div>
+        </details>
+      </div>
 </section>
 
 
@@ -495,14 +539,14 @@
             
             <!-- BEFORE -->
             <article class="journey-card">
-              <img src="/assets/handheld/journey-before.png" 
-                  alt="User Journey Before Handheld PWA">
+              <img src="assets/handheld/journey-before.webp" 
+                  alt="User Journey Before Handheld PWA" width="1956" height="1010" loading="lazy" decoding="async" />
             </article>
 
             <!-- AFTER -->
             <article class="journey-card">
-              <img src="/assets/handheld/journey-after.png" 
-                  alt="User Journey After Handheld PWA">
+              <img src="assets/handheld/journey-after.webp" 
+                  alt="User Journey After Handheld PWA" width="1948" height="1230" loading="lazy" decoding="async" />
             </article>
 
           </div>
@@ -566,11 +610,11 @@
           <h3>Architecture diagrams</h3>
           <div class="media-grid">
             <figure class="media-card">
-              <img src="assets/handheld/ia/overview.png" alt="Handheld IA overview" />
+              <img src="assets/handheld/ia/overview.webp" alt="Handheld IA overview" width="2400" height="1539" loading="lazy" decoding="async" />
               <figcaption>High-level architecture for Handheld PWA.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/handheld/ia/modules.png" alt="Handheld IA modules" />
+              <img src="assets/handheld/ia/modules.webp" alt="Handheld IA modules" width="2400" height="764" loading="lazy" decoding="async" />
               <figcaption>Modules grouped by operational task type.</figcaption>
             </figure>
           </div>
@@ -596,43 +640,48 @@
           <p>Translating backend rules into clear, guided mobile flows.</p>
         </header>
 
-        <div class="media-grid">
+        <details class="case-more">
+          <summary>See the five flow diagrams</summary>
+          <div class="case-more__body">
+        <div class="media-grid media-grid--2">
           <figure class="media-card">
-            <img src="assets/handheld/flows/booking-good-receipt.png" alt="Booking flow" />
+            <img src="assets/handheld/flows/booking-good-receipt.webp" alt="Booking flow" width="5200" height="1308" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Booking goods receipt</strong><br />
               Enforces “scan location → scan product” per item.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/handheld/flows/picking-unsorted.png" alt="Picking unsorted flow" />
+            <img src="assets/handheld/flows/picking-unsorted.webp" alt="Picking unsorted flow" width="3132" height="5200" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Picking — Unsorted</strong><br />
               Visual guidance for SKU and location validation.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/handheld/flows/picking-sorted.png" alt="Picking sorted flow" />
+            <img src="assets/handheld/flows/picking-sorted.webp" alt="Picking sorted flow" width="2901" height="5200" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Picking — Sorted</strong><br />
               Sequenced scanning and confirmation for sorted picking.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/handheld/flows/Packing.png" alt="Packing flow" />
+            <img src="assets/handheld/flows/packing.webp" alt="Packing flow" width="3900" height="5200" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Packing</strong><br />
               Source and destination scanning for parcels.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/handheld/flows/relocation.png" alt="Relocation flow" />
+            <img src="assets/handheld/flows/relocation.webp" alt="Relocation flow" width="4926" height="5200" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Relocation</strong><br />
               Move items between locations with clear source/destination states.
             </figcaption>
           </figure>
         </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -651,13 +700,13 @@
               I started with low-fidelity sketches and evolved them into digital wireframes and prototypes to
               validate task flows and scanning sequences.
             </p>
-            <div class="media-grid">
+            <div class="media-grid media-grid--2">
               <figure class="media-card">
-                <img src="assets/handheld/wireframes/picking1.jpg" alt="Picking wireframe 1" />
+                <img src="assets/handheld/wireframes/picking1.webp" alt="Picking wireframe 1" width="1070" height="1600" loading="lazy" decoding="async" />
                 <figcaption>Early picking screen structure.</figcaption>
               </figure>
               <figure class="media-card">
-                <img src="assets/handheld/wireframes/picking2.jpg" alt="Picking wireframe 2" />
+                <img src="assets/handheld/wireframes/picking2.webp" alt="Picking wireframe 2" width="1132" height="1600" loading="lazy" decoding="async" />
                 <figcaption>Iterated picking layout with clearer hierarchy.</figcaption>
               </figure>
             </div>
@@ -697,26 +746,29 @@
       <h2>Mobile visual design system</h2>
       <p>Tokens and components tuned for mobile use in warehouse environments.</p>
     </header>
+        <details class="case-more">
+          <summary>See tokens and components</summary>
+          <div class="case-more__body">
 
     <article>
       <h3>Design tokens</h3>
       <div class="media-grid media-grid--tokens">
         <figure class="media-card">
-          <img src="assets/handheld/tokens/Colors.png" alt="Handheld color system" />
+          <img src="assets/handheld/tokens/colors.webp" alt="Handheld color system" width="2400" height="1951" loading="lazy" decoding="async" />
           <figcaption>
             <strong>Color system</strong><br />
             High-contrast palette for visibility in real warehouses.
           </figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/tokens/typography.png" alt="Handheld typography" />
+          <img src="assets/handheld/tokens/typography.webp" alt="Handheld typography" width="1354" height="822" loading="lazy" decoding="async" />
           <figcaption>
             <strong>Typographic scale</strong><br />
             Type sizes and weights for small screens and distance.
           </figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/tokens/Grid.png" alt="Handheld grid" />
+          <img src="assets/handheld/tokens/grid.webp" alt="Handheld grid" width="360" height="640" loading="lazy" decoding="async" />
           <figcaption>
             <strong>Grid</strong><br />
             Modular grid ensuring consistent alignment.
@@ -729,27 +781,27 @@
       <h3>Components</h3>
       <div class="media-grid media-grid--components">
         <figure class="media-card">
-          <img src="assets/handheld/components/somes-inputs.png" alt="Inputs" />
+          <img src="assets/handheld/components/somes-inputs.webp" alt="Inputs" width="762" height="869" loading="lazy" decoding="async" />
           <figcaption>Inputs optimized for scanning and manual entry.</figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/components/Critical-Banner-issue.png" alt="Critical banners" />
+          <img src="assets/handheld/components/critical-banner-issue.webp" alt="Critical banners" width="381" height="682" loading="lazy" decoding="async" />
           <figcaption>Alert banners for location or product issues.</figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/components/buttons.png" alt="Buttons" />
+          <img src="assets/handheld/components/buttons.webp" alt="Buttons" width="1944" height="1032" loading="lazy" decoding="async" />
           <figcaption>Primary actions designed for quick recognition.</figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/components/radio-options-atomic-design.png" alt="Radio options" />
+          <img src="assets/handheld/components/radio-options-atomic-design.webp" alt="Radio options" width="1391" height="1120" loading="lazy" decoding="async" />
           <figcaption>Radios and selectors with clear states.</figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/components/somes-cards.png" alt="Main cards" />
+          <img src="assets/handheld/components/somes-cards.webp" alt="Main cards" width="2400" height="2072" loading="lazy" decoding="async" />
           <figcaption>Main task cards for Booking, Picking and Packing.</figcaption>
         </figure>
         <figure class="media-card">
-          <img src="assets/handheld/components/relocation-cards.png" alt="Relocation cards" />
+          <img src="assets/handheld/components/relocation-cards.webp" alt="Relocation cards" width="884" height="666" loading="lazy" decoding="async" />
           <figcaption>Source/destination cards for Relocation.</figcaption>
         </figure>
       </div>
@@ -773,7 +825,9 @@
         </div>
       </div>
     </article>
-  </div>
+    </div>
+        </details>
+      </div>
 </section>
 
 
@@ -788,6 +842,9 @@
         point. These hi-fi maps ensured alignment between UX, backend logic and development.
       </p>
     </header>
+        <details class="case-more">
+          <summary>See every hi-fi flow</summary>
+          <div class="case-more__body">
 
     <div class="hifi-tabs">
       <!-- Tabs nav -->
@@ -810,8 +867,8 @@
               and confirmations for inbound goods.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/Booking-Goods.png"
-                   alt="Booking Goods Receipt hi-fi flow">
+              <img src="assets/handheld/hifi/booking-goods.webp"
+                   alt="Booking Goods Receipt hi-fi flow" width="2508" height="1422" loading="lazy" decoding="async" />
               <figcaption>Booking – Goods Receipt · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -823,8 +880,8 @@
               and final confirmation screens.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/Booking-Returns.png"
-                   alt="Booking Returns hi-fi flow">
+              <img src="assets/handheld/hifi/booking-returns.webp"
+                   alt="Booking Returns hi-fi flow" width="2732" height="1298" loading="lazy" decoding="async" />
               <figcaption>Booking – Returns · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -844,8 +901,8 @@
               </p>
 
               <figure class="media-card media-card--wide">
-                <img src="assets/handheld/hifi/booking-without-incoming-order.png"
-                    alt="Booking without incoming order flow" />
+                <img src="assets/handheld/hifi/booking-without-incoming-order.webp"
+                    alt="Booking without incoming order flow" width="2918" height="940" loading="lazy" decoding="async" />
                 <figcaption>
                   Booking — Goods Receipt (edge case) · Flow for booking items without an existing incoming order.
                 </figcaption>
@@ -864,8 +921,8 @@
               with clear validation and error feedback for each scan.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/picking-sorted.png"
-                   alt="Picking Sorted hi-fi flow">
+              <img src="assets/handheld/hifi/picking-sorted.webp"
+                   alt="Picking Sorted hi-fi flow" width="2972" height="896" loading="lazy" decoding="async" />
               <figcaption>Picking – Sorted · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -877,8 +934,8 @@
               handling of incorrect or missing scans.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/picking-unsorted.png"
-                   alt="Picking Unsorted hi-fi flow">
+              <img src="assets/handheld/hifi/picking-unsorted.webp"
+                   alt="Picking Unsorted hi-fi flow" width="2694" height="1200" loading="lazy" decoding="async" />
               <figcaption>Picking – Unsorted · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -893,8 +950,8 @@
               before generating parcel information.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/packing-sorted.png"
-                   alt="Packing Sorted hi-fi flow">
+              <img src="assets/handheld/hifi/packing-sorted.webp"
+                   alt="Packing Sorted hi-fi flow" width="2912" height="1304" loading="lazy" decoding="async" />
               <figcaption>Packing – Sorted · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -906,8 +963,8 @@
               speed while avoiding shipping mistakes.
             </p>
             <figure class="media-card media-card--wide">
-              <img src="assets/handheld/hifi/packing-unsorted.png"
-                   alt="Packing Unsorted hi-fi flow">
+              <img src="assets/handheld/hifi/packing-unsorted.webp"
+                   alt="Packing Unsorted hi-fi flow" width="2712" height="814" loading="lazy" decoding="async" />
               <figcaption>Packing – Unsorted · Complete UI flow</figcaption>
             </figure>
           </article>
@@ -937,8 +994,8 @@
               </p>
 
               <figure class="media-card media-card--wide">
-                <img src="assets/handheld/hifi/Relocation-wemalo.png"
-                    alt="Current WEMALO relocation flow">
+                <img src="assets/handheld/hifi/relocation-wemalo.webp"
+                    alt="Current WEMALO relocation flow" width="2326" height="1368" loading="lazy" decoding="async" />
                 <figcaption>
                   Current WEMALO Relocation · Full UI flow
                 </figcaption>
@@ -955,8 +1012,8 @@
               </p>
 
               <figure class="media-card media-card--wide">
-                <img src="assets/handheld/hifi/relocation-by-orders.png"
-                    alt="Relocation by orders hi-fi flow">
+                <img src="assets/handheld/hifi/relocation-by-orders.webp"
+                    alt="Relocation by orders hi-fi flow" width="1782" height="748" loading="lazy" decoding="async" />
                 <figcaption>
                   Relocation – By Orders · Optimized UI flow
                 </figcaption>
@@ -974,8 +1031,8 @@
               </p>
 
               <figure class="media-card media-card--wide">
-                <img src="assets/handheld/hifi/relocation-by-scanning.png"
-                    alt="Relocation scan-only variant">
+                <img src="assets/handheld/hifi/relocation-by-scanning.webp"
+                    alt="Relocation scan-only variant" width="1880" height="828" loading="lazy" decoding="async" />
                 <figcaption>
                   Relocation – Scan Only · Rapid UI flow for high-efficiency operations
                 </figcaption>
@@ -991,8 +1048,8 @@
               </p>
 
               <figure class="media-card media-card--wide">
-                <img src="assets/handheld/hifi/Relocation.png"
-                    alt="Full relocation hi-fi flow overview">
+                <img src="assets/handheld/hifi/relocation.webp"
+                    alt="Full relocation hi-fi flow overview" width="1184" height="1830" loading="lazy" decoding="async" />
                 <figcaption>
                   Relocation – Combined Overview · All scenarios and UI branches
                 </figcaption>
@@ -1002,7 +1059,9 @@
         </div>
       </div>
     </div>
-  </div>
+    </div>
+        </details>
+      </div>
 </section>
 
 <!-- PRODUCT IN ACTION -->
@@ -1018,7 +1077,7 @@
       <!-- MAIN SCREEN (imagen normal) -->
       <figure class="media-card media-card--phone">
         <div class="media-card-media">
-          <img src="assets/handheld/product/menu-dashboard.png" alt="Main task screen" />
+          <img src="assets/handheld/product/menu-dashboard.webp" alt="Main task screen" width="812" height="1400" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           <strong>Main task screen</strong><br />
@@ -1029,13 +1088,7 @@
       <!-- BOOKING DEMO (video vertical) -->
       <figure class="media-card media-card--phone">
         <div class="media-card-media">
-          <video
-            src="assets/handheld/product/bookingreturn.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-          ></video>
+          <video src="assets/handheld/product/bookingreturn.mp4" poster="assets/handheld/product/bookingreturn-poster.webp" data-autoplay preload="none" muted loop playsinline></video>
         </div>
         <figcaption>
           <strong>Booking a return</strong><br />
@@ -1046,13 +1099,7 @@
       <!-- PICKING DEMO (video vertical) -->
       <figure class="media-card media-card--phone">
         <div class="media-card-media">
-          <video
-            src="assets/handheld/product/Picking-sorted-with-list.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-          ></video>
+          <video src="assets/handheld/product/Picking-sorted-with-list.mp4" poster="assets/handheld/product/picking-sorted-with-list-poster.webp" data-autoplay preload="none" muted loop playsinline></video>
         </div>
         <figcaption>
           <strong>Picking from a sorted list</strong><br />
@@ -1063,13 +1110,7 @@
       <!-- PACKING DEMO (video vertical) -->
       <figure class="media-card media-card--phone">
         <div class="media-card-media">
-          <video
-            src="assets/handheld/product/Packing-from-sorted-picking.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-          ></video>
+          <video src="assets/handheld/product/Packing-from-sorted-picking.mp4" poster="assets/handheld/product/packing-from-sorted-picking-poster.webp" data-autoplay preload="none" muted loop playsinline></video>
         </div>
         <figcaption>
           <strong>Packing from sorted picking</strong><br />
@@ -1080,13 +1121,7 @@
       <!-- RELOCATION DEMO (vertical o horizontal, según tu video) -->
       <figure class="media-card media-card--phone">
         <div class="media-card-media">
-          <video
-            src="assets/handheld/product/relocation.mp4"
-            autoplay
-            muted
-            loop
-            playsinline
-          ></video>
+          <video src="assets/handheld/product/relocation.mp4" poster="assets/handheld/product/relocation-poster.webp" data-autoplay preload="none" muted loop playsinline></video>
         </div>
         <figcaption>
           <strong>Relocation</strong><br />
@@ -1174,6 +1209,9 @@
 
         <article class="testing-iteration">
           <h3>From testing to design sprint: Booking without incoming order</h3>
+          <details class="case-more">
+          <summary>Read how the new flow was designed</summary>
+          <div class="case-more__body case-more__body--text">
           <p>
             Testing surfaced a high-impact operational edge case: operators frequently needed to book goods
             even when no incoming order existed in WEMALO. This scenario wasn’t verbalized during early
@@ -1197,6 +1235,8 @@
             <strong>Hi-fi flows → Booking</strong>. It formalizes a previously off-system process while 
             keeping operators fast and the system reliable.
           </p>
+          </div>
+          </details>
         </article>
 
 
@@ -1210,9 +1250,9 @@
           <h2>Outcomes</h2>
           <ul class="case-bullets">
             <li>~40% reduction in average time per task.</li>
-            <li>↓ Walking distance per operator: –35% (from 300 stetps to 195 steps aprox for Testing Task)</li>
+            <li>↓ Walking distance per operator: –35% (from about 300 to 195 steps in the testing task)</li>
             <li>Faster onboarding for new operators.</li>
-            <li>↓ Supervisor interventions: –40% (from 1 to 2 interverts per task to 0 or 1)</li>
+            <li>↓ Supervisor interventions: –40% (from 1 or 2 interventions per task to 0 or 1)</li>
             <li>WEMALO’s core business rule preserved with no backend changes.</li>
           </ul>
 
@@ -1289,7 +1329,7 @@
             <span class="more-project-kicker">Returns Platform</span>
             <h3 class="more-project-title">Retoure24 <br /> Multi-Store Returns Management</h3>
             <p class="more-project-meta">
-              SaaS platform that lets merchants manage multi-store returns, with dashboard, landing pages abd email flows for end customers.
+              SaaS platform that lets merchants manage multi-store returns, with dashboard, landing pages and email flows for end customers.
             </p>
           </a>
         </div>
@@ -1347,23 +1387,6 @@
   </div>
 </div>
   <script src="js/main.js"></script>
-
-  <script>
-  // Scroll suave
-  document.querySelectorAll('.case-sections-nav a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      const offset = target.offsetTop - 90; // espacio del header
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-
-      document.querySelectorAll('.case-sections-nav a')
-        .forEach(a => a.classList.remove('active'));
-
-      link.classList.add('active');
-    });
-  });
-</script>
 <script>
   // Tabs: Hi-fi flows
   const hifiTabs = document.querySelector('.hifi-tabs');

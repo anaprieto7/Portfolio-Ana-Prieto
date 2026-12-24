@@ -8,6 +8,15 @@
     name="description"
     content="Case study: Retoure24, a multi-store returns management platform. UX research, IA, UI design and frontend implementation by Ana Prieto."
   />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Retoure24: multi-store returns management" />
+  <meta property="og:description" content="A SaaS platform to manage returns from several stores in one place. UX research, UI design and frontend." />
+  <meta property="og:image" content="assets/social/retoure24.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
   <link rel="stylesheet" href="css/case-study.css" />
 </head>
 <body class="case-page">
@@ -80,7 +89,7 @@
 <section class="case-hero-mockup">
   <div class="container">
     <figure class="mockup-browser">
-      <img src="assets/retoure24/retoure24.png" alt="Retoure24 dashboard" />
+      <img src="assets/retoure24/retoure24.webp" alt="Retoure24 dashboard" width="1600" height="990" />
     </figure>
   </div>
 </section>
@@ -96,8 +105,33 @@
         merchants and independent clients.
       </p>
     </header>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Problem</h3>
+            <p>Merchants with several stores tracked returns across emails, spreadsheets and shop backends, and lost sight of each parcel once it was shipped.</p>
+          </article>
+          <article class="summary-card">
+            <h3>My role</h3>
+            <p>UX research, information architecture, UI design and frontend with React and Chakra UI. 10 months, 2024–2025.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Three key decisions</h3>
+            <ol>
+            <li><strong>One dashboard for all stores.</strong> A global view with drill-down, instead of one isolated view per store.</li>
+            <li><strong>A timeline for every return.</strong> Status changes, notes and events in order, instead of flat fields.</li>
+            <li><strong>Flows driven by status.</strong> Only valid actions are available, which prevents errors in high volumes.</li>
+            </ol>
+          </article>
+          <article class="summary-card summary-card--wide summary-card--result">
+            <h3>Result</h3>
+            <p>5+ stores managed from a single interface, with a clear status history for every return.</p>
+          </article>
+        </div>
 
-    <div class="exec-grid">
+    <details class="case-more">
+<summary>Scope and constraints</summary>
+<div class="case-more__body">
+<div class="exec-grid">
       <!-- Card 1 -->
       <article class="exec-card">
         <div class="exec-card-head">
@@ -174,6 +208,8 @@
       </article>
     </div>
   </div>
+</details>
+</div>
 </section>
 
 
@@ -182,7 +218,7 @@
 
 
         <!-- CASE STUDY NAVIGATION -->
-<nav class="case-sections-nav">
+<nav class="case-sections-nav" aria-label="Case study sections">
   <ul>
     <li><a href="#overview">Overview</a></li>
     <li><a href="#understanding">Understanding the problem</a></li>
@@ -307,29 +343,34 @@
                 </blockquote>
               </div>
                       <!-- Personas & Journeys -->
-            <div class="personas-grid">
+            <details class="case-more">
+<summary>See personas and user journeys</summary>
+<div class="case-more__body">
+<div class="personas-grid">
               <figure class="persona-card media-card">
-                <img src="assets/retoure24/Persona 1.png" alt="Persona 1 – WEMALO client" />
+                <img src="assets/retoure24/persona-1.webp" alt="Persona 1 – WEMALO client" width="1036" height="538" loading="lazy" decoding="async" />
                 <figcaption>Persona — WEMALO Client</figcaption>
               </figure>
 
               <figure class="persona-card media-card">
-                <img src="assets/retoure24/Persona 2.png" alt="Persona 2 – Independent merchant" />
+                <img src="assets/retoure24/persona-2.webp" alt="Persona 2 – Independent merchant" width="1036" height="538" loading="lazy" decoding="async" />
                 <figcaption>Persona — Independent Merchant</figcaption>
               </figure>
 
               <figure class="persona-card media-card">
-                <img src="assets/retoure24/User Journey Map- Persona-1.png" alt="User Journey – WEMALO Client" />
+                <img src="assets/retoure24/user-journey-map-persona-1.webp" alt="User Journey – WEMALO Client" width="901" height="675" loading="lazy" decoding="async" />
                 <figcaption>User Journey — Warehouse-integrated merchant</figcaption>
               </figure>
 
               <figure class="persona-card media-card">
-                <img src="assets/retoure24/User Journey Map-Persona-2.png" alt="User Journey – Independent" />
+                <img src="assets/retoure24/user-journey-map-persona-2.webp" alt="User Journey – Independent" width="1044" height="675" loading="lazy" decoding="async" />
                 <figcaption>User Journey — Independent merchant</figcaption>
               </figure>
             </div>
+</div>
+</details>
 
-              <h4>Problem clusters</h4>
+<h4>Problem clusters</h4>
               <ul class="case-bullets">
                 <li>Decentralized management: multiple tools, channels and landing pages.</li>
                 <li>Lack of visibility and control over status, progress and performance.</li>
@@ -525,30 +566,30 @@
 
         <article id="flows">
           <h3>Core flows</h3>
-          <div class="media-grid">
+          <div class="media-grid media-grid--2">
             <figure class="media-card">
-              <img src="assets/retoure24/flows/general-flow.png" alt="General multi-store returns flow" />
+              <img src="assets/retoure24/flows/general-flow.webp" alt="General multi-store returns flow" width="878" height="525" loading="lazy" decoding="async" />
               <figcaption>
                 <strong>Flow 1 — Multi-store management</strong><br />
                 Global view of returns across stores, with filters and exports.
               </figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/flows/flow-return-tracking.png" alt="Per-return tracking flow" />
+              <img src="assets/retoure24/flows/flow-return-tracking.webp" alt="Per-return tracking flow" width="282" height="1106" loading="lazy" decoding="async" />
               <figcaption>
                 <strong>Flow 2 — Per-return traceability</strong><br />
                 Status timeline, notes and events for each return.
               </figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/flows/flow-multistore-dashboard.png" alt="Multi-store dashboard flow" />
+              <img src="assets/retoure24/flows/flow-multistore-dashboard.webp" alt="Multi-store dashboard flow" width="432" height="1016" loading="lazy" decoding="async" />
               <figcaption>
                 <strong>Flow 3 — Multi-store dashboard</strong><br />
                 KPIs and analytics filtered by store, status and reason.
               </figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/flows/flow-landing-page.png" alt="Landing page configuration flow" />
+              <img src="assets/retoure24/flows/flow-landing-page.webp" alt="Landing page configuration flow" width="269" height="1458" loading="lazy" decoding="async" />
               <figcaption>
                 <strong>Flow 4 — Landing page configuration</strong><br />
                 Activation, templates and fields per store.
@@ -563,24 +604,29 @@
             I started with low-to-mid fidelity wireframes to validate navigation, 
             grouping and edge cases across dashboard, returns and setup.
           </p>
-          <div class="media-grid">
+          <details class="case-more">
+          <summary>See the wireframes</summary>
+          <div class="case-more__body">
+          <div class="media-grid media-grid--2">
             <figure class="media-card">
-              <img src="assets/retoure24/wireframes/Dashboard.jpg" alt="Dashboard wireframe" />
+              <img src="assets/retoure24/wireframes/dashboard.webp" alt="Dashboard wireframe" width="1995" height="2004" loading="lazy" decoding="async" />
               <figcaption>Dashboard — KPIs and list for a single store.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/wireframes/Returns-List.jpg" alt="Returns list wireframe" />
+              <img src="assets/retoure24/wireframes/returns-list.webp" alt="Returns list wireframe" width="1995" height="2004" loading="lazy" decoding="async" />
               <figcaption>Returns list — filters, columns and bulk actions.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/wireframes/Return-detail.jpg" alt="Return detail wireframe" />
+              <img src="assets/retoure24/wireframes/return-detail.webp" alt="Return detail wireframe" width="1995" height="2004" loading="lazy" decoding="async" />
               <figcaption>Return detail — status, events, customer and items.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/wireframes/Setup-Landing.jpg" alt="Landing page setup wireframe" />
+              <img src="assets/retoure24/wireframes/setup-landing.webp" alt="Landing page setup wireframe" width="1995" height="2004" loading="lazy" decoding="async" />
               <figcaption>Landing page setup — configuration per store.</figcaption>
             </figure>
           </div>
+          </div>
+          </details>
         </article>
 
         <article id="design-system">
@@ -590,24 +636,29 @@
             typography, elevation, states and key components reused across the app.
           </p>
 
-          <div class="media-grid">
+          <details class="case-more">
+          <summary>See colors, type and buttons</summary>
+          <div class="case-more__body">
+          <div class="media-grid media-grid--2">
             <figure class="media-card">
-              <img src="assets/retoure24/tokens/color-light.png" alt="Light color palette" />
+              <img src="assets/retoure24/tokens/color-light.webp" alt="Light color palette" width="436" height="1081" loading="lazy" decoding="async" />
               <figcaption>Color palette — light mode.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/tokens/color-dark.png" alt="Dark color palette" />
+              <img src="assets/retoure24/tokens/color-dark.webp" alt="Dark color palette" width="436" height="1081" loading="lazy" decoding="async" />
               <figcaption>Color palette — dark mode.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/tokens/text-styles.png" alt="Typography scale" />
+              <img src="assets/retoure24/tokens/text-styles.webp" alt="Typography scale" width="908" height="1055" loading="lazy" decoding="async" />
               <figcaption>Typography and scale.</figcaption>
             </figure>
             <figure class="media-card">
-              <img src="assets/retoure24/components/buttons.png" alt="Buttons" />
+              <img src="assets/retoure24/components/buttons.webp" alt="Buttons" width="501" height="765" loading="lazy" decoding="async" />
               <figcaption>Buttons and interaction states.</figcaption>
             </figure>
           </div>
+          </div>
+          </details>
         </article>
 
   
@@ -620,7 +671,10 @@
           keyboard navigation, and proper semantics in both light and dark modes.
         </p>
 
-        <!-- COMPARATIVE TABLE -->
+        <details class="case-more">
+<summary>See contrast ratios and principles</summary>
+<div class="case-more__body">
+<!-- COMPARATIVE TABLE -->
         <div class="accessibility-table-wrapper">
           <table class="accessibility-table">
             <thead>
@@ -648,7 +702,7 @@
                 <td>Secondary button</td>
                 <td>3.5:1 ✓</td>
                 <td>4.1:1 ✓</td>
-                <td class="status-yes">Yes</td>
+                <td class="status-partial">Large text only</td>
               </tr>
               <tr>
                 <td>Input border</td>
@@ -699,7 +753,7 @@
         <div class="accessibility-impact">
           <h4>Impact</h4>
           <ul class="case-bullets">
-            <li>Using this system <strong>inherit accessibility by default</strong>.</li>
+            <li>Every feature built on this system <strong>inherits accessibility by default</strong>.</li>
             <li>Improved experience for <strong>users with color blindness or reduced vision</strong>.</li>
             <li>Less time spent on post-hoc accessibility fixes and validations.</li>
           </ul>
@@ -708,7 +762,10 @@
             inherently more accessible, reducing technical debt and creating a more inclusive experience.
           </p>
         </div>
-      </article>
+</div>
+</details>
+
+</article>
 
       </div>
     </section>
@@ -726,7 +783,7 @@
         <div class="showcase-list">
 
   <figure class="showcase-item">
-    <img src="assets/retoure24/product/dashboard-one-store.png" alt="Dashboard one store" />
+    <img src="assets/retoure24/product/dashboard-one-store.webp" alt="Dashboard one store" width="1637" height="1288" loading="lazy" decoding="async" />
     <figcaption>
       <h3>Dashboard — One store</h3>
       <p>KPI and returns view focused on a single store.</p>
@@ -734,7 +791,7 @@
   </figure>
 
   <figure class="showcase-item">
-     <img src="assets/retoure24/product/dashboard-multistore.png" alt="Dashboard multi store" />
+     <img src="assets/retoure24/product/dashboard-multistore.webp" alt="Dashboard multi store" width="2400" height="1319" loading="lazy" decoding="async" />
     <figcaption>
       <h3>Dashboard — Multi-store</h3>
       <p>Consolidated summary with filters by store, status and reason.</p>
@@ -742,7 +799,7 @@
   </figure>
 
   <figure class="showcase-item">
-    <video src="assets/retoure24/product/demo-filters.mp4" autoplay muted loop playsinline></video>
+    <video src="assets/retoure24/product/demo-filters.mp4" poster="assets/retoure24/product/demo-filters-poster.webp" data-autoplay preload="none" muted loop playsinline controls></video>
     <figcaption>
       <h3>Applying filters</h3>
       <p>Status and date filters that update list and metrics in real time.</p>
@@ -750,7 +807,7 @@
   </figure>
 
   <figure class="showcase-item">
-    <video src="assets/retoure24/product/demo-export-reason.mp4" autoplay muted loop playsinline></video>
+    <video src="assets/retoure24/product/demo-export-reason.mp4" poster="assets/retoure24/product/demo-export-reason-poster.webp" data-autoplay preload="none" muted loop playsinline controls></video>
     <figcaption>
       <h3>Export by reason</h3>
       <p>Export CSV reports aggregated by return reason.</p>
@@ -758,7 +815,7 @@
   </figure>
 
   <figure class="showcase-item">
-    <video src="assets/retoure24/product/demo-change-status.mp4" autoplay muted loop playsinline></video>
+    <video src="assets/retoure24/product/demo-change-status.mp4" poster="assets/retoure24/product/demo-change-status-poster.webp" data-autoplay preload="none" muted loop playsinline controls></video>
     <figcaption>
       <h3>Changing status</h3>
       <p>Update return status from “Approved” to “Rejected”.</p>
@@ -766,7 +823,7 @@
   </figure>
 
   <figure class="showcase-item">
-    <video src="assets/retoure24/product/demo-setup-landing-page.mp4" autoplay muted loop playsinline></video>
+    <video src="assets/retoure24/product/demo-setup-landing-page.mp4" poster="assets/retoure24/product/demo-setup-landing-page-poster.webp" data-autoplay preload="none" muted loop playsinline controls></video>
     <figcaption>
       <h3>Configuring a landing page</h3>
       <p>Setup of a branded returns landing page per store.</p>
@@ -805,7 +862,10 @@
           </article>
         </div>
 
-        <article class="code-block">
+        <details class="case-more">
+<summary>See component code</summary>
+<div class="case-more__body">
+<article class="code-block">
           <h3>KPI card (Chakra UI)</h3>
           <p class="code-description">
             Simple metric card used across dashboard views.
@@ -877,6 +937,8 @@ export default function KpiCard()&#123;
   &lt;/Box&gt;
 );</code></pre>
         </article>
+</div>
+</details>
       </div>
     </section>
 
@@ -1050,22 +1112,6 @@ export default function KpiCard()&#123;
     <p class="lightbox__caption"></p>
   </div>
 </div>
-<script>
-  // Scroll suave
-  document.querySelectorAll('.case-sections-nav a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      const offset = target.offsetTop - 90; // espacio del header
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-
-      document.querySelectorAll('.case-sections-nav a')
-        .forEach(a => a.classList.remove('active'));
-
-      link.classList.add('active');
-    });
-  });
-</script>
 
 
   <script src="js/main.js"></script>

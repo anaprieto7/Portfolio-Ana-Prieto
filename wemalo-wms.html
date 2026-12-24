@@ -8,7 +8,16 @@
     name="description"
     content="Case study: visual redesign of WEMALO WMS, the warehouse management system of 4elements Group. UX/UI, visual design and design system adaptation by Ana Prieto."
   />
- <link rel="stylesheet" href="css/case-study.css" />
+ <meta property="og:type" content="website" />
+  <meta property="og:title" content="WEMALO WMS: warehouse management system" />
+  <meta property="og:description" content="A dense warehouse system made easier to scan and use. UX/UI design and design system." />
+  <meta property="og:image" content="assets/social/wemalo-wms.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/social/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/case-study.css" />
 </head>
 <body>
       <div class="bg-orbs">
@@ -22,7 +31,7 @@
       <a href="index.html#top" class="brand">ANA PRIETO</a>
       <nav class="nav" aria-label="Main navigation">
         <a href="index.html#about">About</a>
-        <a href="index.html#case-syudies">Projects</a>
+        <a href="index.html#case-studies">Projects</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
@@ -32,7 +41,6 @@
     <!-- HERO -->
     <section
       class="case-hero-banner"
-      style="--case-hero-bg: url('wemalo-wms/hero.jpg')"
     >
       <div class="case-hero-overlay"></div>
 
@@ -84,16 +92,47 @@
     <section class="case-hero-mockup">
   <div class="container">
     <figure class="mockup-browser">
-      <img src="assets/wemalo-wms/wemalo-wms.png" alt="WEMALO Warehouse Management System" />
+      <img src="assets/wemalo-wms/wemalo-wms.webp" alt="WEMALO Warehouse Management System" width="1600" height="1345" />
     </figure>
   </div>
 </section>
 
+    <!-- SUMMARY -->
+    <section class="section" id="summary">
+      <div class="container section-inner">
+        <header class="section-header">
+          <h2>The project in short</h2>
+        </header>
+        <div class="summary-grid">
+          <article class="summary-card">
+            <h3>Problem</h3>
+            <p>The system was powerful, but its interface was dense, dated and inconsistent, so people struggled to find orders, status and actions.</p>
+          </article>
+          <article class="summary-card">
+            <h3>My role</h3>
+            <p>Sole UX/UI designer, from the audit to high-fidelity prototypes and design system. 12 months, 2023–2024.</p>
+          </article>
+          <article class="summary-card summary-card--wide">
+            <h3>Three key decisions</h3>
+            <ol>
+            <li><strong>Adapt Cloudscape instead of starting from zero.</strong> A mature enterprise base with WEMALO’s own identity.</li>
+            <li><strong>One pattern for filters, tables and actions.</strong> Every module behaves the same way.</li>
+            <li><strong>Keep the existing architecture.</strong> The redesign works with the current filters and tables.</li>
+            </ol>
+          </article>
+          <article class="summary-card summary-card--wide summary-card--result">
+            <h3>Result</h3>
+            <p>After testing the prototypes, an estimated 20–30% less time to locate an order.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
 <!-- CASE STUDY NAVIGATION -->
-<nav class="case-sections-nav">
+<nav class="case-sections-nav" aria-label="Case study sections">
   <ul>
     <li><a href="#overview">Context</a></li>
-    <li><a href="#objetive">Objetive</a></li>
+    <li><a href="#objective">Objectives</a></li>
     <li><a href="#research">User Research</a></li>
     <li><a href="#hypotheses">Hypotheses</a></li>
     <li><a href="#analysis">Analysis</a></li>
@@ -151,7 +190,7 @@
     </section>
 
     <!-- OBJECTIVES & ROLE -->
-    <section class="section section-alt" id="objetive">
+    <section class="section section-alt" id="objective">
       <div class="container section-inner case-grid-2">
         <article>
           <h2>Redesign objectives</h2>
@@ -169,7 +208,7 @@
         <article>
           <h2>My role & strategy</h2>
           <p>
-            As the sole UX/UI designer, I led the redesign from audit to high-fidelity prototypes and design system decisions, partnering closely with frontend engineers for feasibility and accessibility
+            As the sole UX/UI designer, I led the redesign from audit to high-fidelity prototypes and design system decisions, partnering closely with frontend engineers for feasibility and accessibility.
           </p>
           <p>
             Instead of building a design system from scratch, I used
@@ -236,6 +275,9 @@
           <h2>UX hypotheses</h2>
           <p>Clear assumptions that guided layout, patterns and design system decisions.</p>
         </header>
+        <details class="case-more">
+          <summary>See the five hypotheses</summary>
+          <div class="case-more__body">
 
         <div class="case-grid-2">
           <article>
@@ -272,6 +314,8 @@
             </p>
           </article>
         </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -283,6 +327,9 @@
           <h2>System analysis</h2>
           <p>Understanding the functional structure before changing visuals.</p>
         </header>
+        <details class="case-more">
+          <summary>See the audit and diagrams</summary>
+          <div class="case-more__body">
 
         <div class="media-grid">
           <!-- Column 1 -->
@@ -332,10 +379,8 @@
             <div class="diagram-stack">
               <figure class="diagram-item media-card">
                 <img
-                  src="assets/wemalo-wms/data-layer-overview.png"
-                  alt="WEMALO WMS data layer overview showing master data, operational processes and reporting layers"
-                  loading="lazy"
-                />
+                  src="assets/wemalo-wms/data-layer-overview.webp"
+                  alt="WEMALO WMS data layer overview showing master data, operational processes and reporting layers" width="984" height="1006" loading="lazy" decoding="async" />
                 <figcaption>
                   <strong>Data layer overview.</strong>
                   Master data influences operational execution, which generates reporting and KPIs.
@@ -345,10 +390,8 @@
 
               <figure class="diagram-item media-card">
                 <img
-                  src="assets/wemalo-wms/conceptual-structure-wms.png"
-                  alt="Conceptual structure diagram showing relationships between users, clients, warehouses, products, services and movements"
-                  loading="lazy"
-                />
+                  src="assets/wemalo-wms/conceptual-structure-wms.webp"
+                  alt="Conceptual structure diagram showing relationships between users, clients, warehouses, products, services and movements" width="1452" height="1448" loading="lazy" decoding="async" />
                 <figcaption>
                   <strong>Conceptual structure.</strong>
                   Master data relationships and data propagation across the system.
@@ -358,10 +401,8 @@
 
               <figure class="diagram-item media-card">
                 <img
-                  src="assets/wemalo-wms/admin-reporting-flow.png"
-                  alt="Administrative and reporting flow showing how configuration drives operations and reporting"
-                  loading="lazy"
-                />
+                  src="assets/wemalo-wms/admin-reporting-flow.webp"
+                  alt="Administrative and reporting flow showing how configuration drives operations and reporting" width="2400" height="838" loading="lazy" decoding="async" />
                 <figcaption>
                   <strong>Administrative & reporting flow.</strong>
                   Administrative configuration drives operational execution and directly affects reporting and historical data.
@@ -404,10 +445,8 @@
                   <figure class="diagram-item media-card diagram-small">
                     <div class="diagram-frame">
                       <img
-                        src="assets/wemalo-wms/order-status-dependency.png"
-                        alt="Diagram showing how a booking action in the handheld interface updates order state, inventory and supervisor KPIs."
-                        loading="lazy"
-                      />
+                        src="assets/wemalo-wms/order-status-dependency.webp"
+                        alt="Diagram showing how a booking action in the handheld interface updates order state, inventory and supervisor KPIs." width="852" height="1976" loading="lazy" decoding="async" />
                     </div>
 
                     <figcaption>
@@ -429,6 +468,8 @@
           </p>
           </div>
         </div>
+        </div>
+        </details>
       </div>
     </section>
 
@@ -498,7 +539,7 @@
           </article>
         </div>
         <header class="section-header">
-          <h3>Users Flows</h3>
+          <h3>User flows</h3>
           <p>
           Decision flows used to improve interaction and information access in a data-dense, state-driven system.
         </p>
@@ -507,7 +548,7 @@
     <div class="media-grid improvements-media">
       <figure class="media-card diagram-small">
         <div class="diagram-frame">
-          <img src="assets/wemalo-wms/adding-new-user.png" alt="Adding new user" />
+          <img src="assets/wemalo-wms/adding-new-user.webp" alt="Flow to add a new user" width="1322" height="1458" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           Decision flow for enterprise user creation driven by role selection, contextual permissions and validation to ensure correct configuration.
@@ -516,15 +557,15 @@
 
       <figure class="media-card diagram-small">
         <div class="diagram-frame">
-          <img src="assets/wemalo-wms/Find-a-order-at-wemalo.png" alt="Find a order at wemalo" />
+          <img src="assets/wemalo-wms/find-a-order-at-wemalo.webp" alt="Flow to find an order in WEMALO" width="684" height="1686" loading="lazy" decoding="async" />
         </div>
         <figcaption>
-         Decision flow for locating orders in a data-dense system, focused on visual scanning, contextual filtering and system feedback to support fast decision
+         Decision flow for locating orders in a data-dense system, focused on visual scanning, contextual filtering and system feedback to support fast decisions.
         </figcaption>
       </figure>
        <figure class="media-card diagram-small">
         <div class="diagram-frame">
-          <img src="assets/wemalo-wms/Managing-out-orders-by-state.png" alt="Managing out orders by state" />
+          <img src="assets/wemalo-wms/managing-out-orders-by-state.webp" alt="Flow to manage outgoing orders by status" width="2052" height="1188" loading="lazy" decoding="async" />
         </div>
         <figcaption>
           State-based decision flow where available actions and information priority are defined by the current order status, reducing errors and uncertainty.
@@ -581,14 +622,9 @@
           </div>
 
           <div class="media-grid">
-            <h3>Why Cloudscape for accessibility</h3>
-              <p>
-                For a B2B warehouse management system used by diverse operators, accessibility isn't optional. 
-                Cloudscape provided:
-              </p>
             <figure class="media-card diagram-small">
               <div class="diagram-frame">
-                <img src="assets/wemalo-wms/wemalo-tables.png" alt="WEMALO tables" />
+                <img src="assets/wemalo-wms/wemalo-tables.webp" alt="WEMALO tables" width="1476" height="1052" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong>Table system</strong><br />
@@ -597,7 +633,7 @@
             </figure>
             <figure class="media-card diagram-small">
               <div class="diagram-frame">
-                <img src="assets/wemalo-wms/Goods Receipts orders-filters.png" alt="WEMALO filters" />
+                <img src="assets/wemalo-wms/goods-receipts-orders-filters.webp" alt="WEMALO filters" width="1476" height="1544" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong>Filter system</strong><br />
@@ -606,7 +642,7 @@
             </figure>
             <figure class="media-card diagram-small">
               <div class="diagram-frame">
-                <img src="assets/wemalo-wms/navigation.png" alt="WEMALO navigation" />
+                <img src="assets/wemalo-wms/navigation.webp" alt="WEMALO navigation" width="306" height="1042" loading="lazy" decoding="async" />
               </div>
               <figcaption>
                 <strong>Navigation components</strong><br />
@@ -691,7 +727,7 @@
     <!-- Before/After Images -->
     <div class="media-grid improvements-media ">
       <figure class="media-card diagram-small">
-        <img src="assets/wemalo-wms/before-Incoming-Goods-List.png" alt="Before redesign" />
+        <img src="assets/wemalo-wms/before-incoming-goods-list.webp" alt="Before redesign" width="2400" height="2103" loading="lazy" decoding="async" />
         <figcaption>
           <strong>Before</strong><br />
           Legacy interface: flat, dense, low hierarchy.
@@ -699,7 +735,7 @@
       </figure>
 
       <figure class="media-card diagram-small">
-        <img src="assets/wemalo-wms/wemalo-tables.png" alt="After redesign" />
+        <img src="assets/wemalo-wms/wemalo-tables.webp" alt="After redesign" width="1476" height="1052" loading="lazy" decoding="async" />
         <figcaption>
           <strong>After</strong><br />
           New interface: modular, branded and easier to digest.
@@ -708,7 +744,7 @@
     </div>
     <div class="media-grid improvements-media">
       <figure class="media-card diagram-small">
-        <img src="assets/wemalo-wms/before-outgoing-list.png" alt="Before redesign" />
+        <img src="assets/wemalo-wms/before-outgoing-list.webp" alt="Before redesign" width="2400" height="2319" loading="lazy" decoding="async" />
         <figcaption>
           <strong>Before</strong><br />
           Legacy interface: flat, dense, low hierarchy.
@@ -716,7 +752,7 @@
       </figure>
 
       <figure class="media-card diagram-small">
-        <img src="assets/wemalo-wms/outgoing-list.png" alt="After redesign" />
+        <img src="assets/wemalo-wms/outgoing-list.webp" alt="After redesign" width="1440" height="1012" loading="lazy" decoding="async" />
         <figcaption>
           <strong>After</strong><br />
           New interface: modular, branded and easier to digest.
@@ -737,6 +773,9 @@
         that meets WCAG 2.1 AA standards from day one.
       </p>
     </header>
+        <details class="case-more">
+          <summary>See how accessibility was covered</summary>
+          <div class="case-more__body">
 
     <div class="case-grid-2">
       <article>
@@ -874,7 +913,9 @@
         used 24/7 by diverse operators.
       </p>
     </article>
-  </div>
+    </div>
+        </details>
+      </div>
 </section>
 
 
@@ -884,13 +925,13 @@
         <header class="section-header">
           <h2>Project gallery</h2>
           <p>Key modules redesigned with the new visual system.
-            <br /> for privacy reasons, the entire project and flows are not shown.
+            <br /> For privacy reasons, the entire project and flows are not shown.
           </p>
         </header>
 
-        <div class="media-grid">
+        <div class="media-grid media-grid--2">
           <figure class="media-card">
-          <img src="assets/wemalo-wms/order-detail.png" alt="Booking orders process in WEMALO WMS" />
+          <img src="assets/wemalo-wms/order-detail.webp" alt="Booking orders process in WEMALO WMS" width="2260" height="1596" loading="lazy" decoding="async" />
           <figcaption>
             <strong>Booking Orders — Operational flow with final UI</strong><br />
             Mapped booking process enriched with production-ready UI, clarifying states,
@@ -898,21 +939,21 @@
           </figcaption>
         </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-wms/storage management - details.png" alt="Storage Management" />
+            <img src="assets/wemalo-wms/storage-management-details.webp" alt="Storage Management" width="1476" height="1052" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Master Data</strong><br />
               User, client, Products, Forms and warehouse management.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-wms/Customer List-_ Parameter -_ product units-_ Info.png" alt="Customer Management" />
+            <img src="assets/wemalo-wms/customer-list-parameter-product-units-info.webp" alt="Customer Management" width="1512" height="1051" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Customer List Parameter</strong><br />
-              Customer management parameter for products
+              Customer management parameters for products.
             </figcaption>
           </figure>
           <figure class="media-card">
-            <img src="assets/wemalo-wms/Order-detail Shipped.png" alt="Orders details Shipped" />
+            <img src="assets/wemalo-wms/order-detail-shipped.webp" alt="Orders details Shipped" width="1440" height="1091" loading="lazy" decoding="async" />
             <figcaption>
               <strong>Order Details status Shipped</strong><br />
               Order details view for shipped orders.
@@ -941,7 +982,7 @@
         </div>
 
         <div class="browser-mockup-body">
-          <iframe
+          <iframe loading="lazy"
             title="WEMALO WMS – Incoming Goods Prototype"
             src="https://embed.figma.com/proto/uevPpQ8iKSYmQrl3enyzQD/WEMALO-Redesign-INCOMING?page-id=212%3A251079&node-id=1425-234855&viewport=4557%2C-1987%2C0.11&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1393%3A431388&show-proto-sidebar=1&embed-host=share"
             allowfullscreen
@@ -1159,21 +1200,5 @@
   </div>
 </div>
   <script src="js/main.js"></script>
-  <script>
-  // Scroll suave
-  document.querySelectorAll('.case-sections-nav a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(link.getAttribute('href'));
-      const offset = target.offsetTop - 90; // espacio del header
-      window.scrollTo({ top: offset, behavior: 'smooth' });
-
-      document.querySelectorAll('.case-sections-nav a')
-        .forEach(a => a.classList.remove('active'));
-
-      link.classList.add('active');
-    });
-  });
-</script>
 </body>
 </html>

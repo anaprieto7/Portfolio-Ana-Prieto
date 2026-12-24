@@ -3,8 +3,9 @@
   --page-bg-alt: #f8f7f4;
   --border-soft: #dedcd3;
   --text-main: #151515;
-  --text-subtle: #77736a;
+  --text-subtle: #625e56;
   --accent: #c7923e;
+  --accent-text: #85570f; /* accent legible en texto */
   --max-width: 1040px;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
     "Segoe UI", sans-serif;
@@ -202,7 +203,7 @@ img {
 
 .btn-ghost:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .case-media {
@@ -266,7 +267,7 @@ img {
 .contact-email a {
   font-size: 1.05rem;
   text-decoration: none;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-email a:hover {
@@ -552,11 +553,7 @@ img {
   text-transform: uppercase;
   color: #444;
   transition: opacity 0.25s ease, letter-spacing 0.25s ease, color 0.25s ease;
-  nav.nav a {
   text-decoration: none;
-  border-bottom: none;
-}
-  
 }
 
 .nav a:hover {
@@ -741,5 +738,148 @@ img {
 
   .about-photo {
     max-width: 240px;
+  }
+}
+
+
+/* =========================
+   PORTADA
+   ========================= */
+
+img {
+  height: auto;
+}
+
+.brand {
+  text-decoration: none;
+}
+
+section {
+  scroll-margin-top: 60px;
+}
+
+.hero-editorial {
+  padding-block: 5rem 4rem;
+}
+
+.hero-inner,
+.hero-editorial .container {
+  max-width: var(--max-width);
+  padding-inline: 1.5rem;
+}
+
+.case-layout,
+.about-layout-3 {
+  padding-inline: 1.5rem;
+}
+
+.hero-editorial h1 {
+  max-width: 16em;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.hero-lede {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 1.1rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.btn-primary,
+.btn-ghost {
+  min-height: 44px;
+}
+
+.btn-ghost {
+  border-color: #8d887c;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.4rem;
+  border: 1px solid #151515;
+  border-radius: 999px;
+  background: #151515;
+  color: #fff;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: #3a3834;
+}
+
+.back-to-top {
+  background: #fff;
+}
+
+@media (max-width: 960px) {
+  /* "Contact" va antes de su contenido, no después */
+  .about-layout-3 .about-col-label {
+    order: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-editorial {
+    padding-block: 2.5rem;
+  }
+
+  .hero-inner,
+  .hero-editorial .container,
+  .case-layout,
+  .about-layout-3 {
+    padding-inline: 1rem;
+  }
+
+  .hero-lede {
+    font-size: 1rem;
+  }
+
+  .nav-container {
+    flex-direction: row;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    gap: 0.6rem;
+  }
+
+  .brand {
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .nav {
+    gap: 0.9rem;
+  }
+
+  .nav a,
+  .nav a:hover {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
