@@ -1,0 +1,61 @@
+/* Shared look: typefaces, colours and header for the home page and the cases. */
+@font-face {
+  font-family: "Unbounded";
+  src: url("../assets/fonts/unbounded-latin.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --space: #07090c;
+  --glow: #3d4c5c;
+  --font-title: "Unbounded", system-ui, sans-serif;
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body { font-family: var(--font-sans); }
+
+.skip-link {
+  position: fixed; z-index: 100; left: 12px; top: -80px;
+  padding: 12px 18px; background: #fff; color: var(--space); font-weight: 700;
+}
+.skip-link:focus { top: 12px; }
+
+.site-header {
+  position: fixed; z-index: 50; inset: 0 0 auto;
+  display: flex; justify-content: space-between; gap: 12px;
+  padding: 12px calc(max(5vw, 18px) - 12px);
+  background: linear-gradient(rgb(7 9 12 / 0.85), rgb(7 9 12 / 0));
+}
+.site-header nav { display: flex; gap: 4px; }
+.site-header a {
+  padding: 10px 12px; border-radius: 99px; color: #fff;
+  font-size: 1rem; font-weight: 600; line-height: 1.5; text-decoration: none;
+}
+.site-header a:hover { background: #fff; color: var(--space); }
+
+.button {
+  display: inline-block; padding: 14px 22px; border-radius: 99px;
+  background: #fff; color: var(--space);
+  font-weight: 700; text-decoration: none;
+}
+.button:hover { background: #d5dce6; }
+
+canvas[data-gallery] { display: none; opacity: 0; transition: opacity 0.6s; }
+.scene canvas[data-gallery] { display: block; }
+canvas[data-gallery].ready { opacity: 1; }
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .site-header { padding-inline: 10px; }
+  .site-header nav { gap: 0; }
+  .site-header a { padding: 10px 8px; }
+}

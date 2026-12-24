@@ -1,0 +1,115 @@
+/* Case pages: hero with the project's floating screens and light, dark reading area. */
+[data-case] { --glow: #a83a10; --glow-rgb: 255 91 31; --accent-text: #ff9a70; }
+[data-case="handheld"] { --glow: #66750b; --glow-rgb: 200 224 42; --accent-text: #d3e65a; }
+[data-case="wemalo-dashboard"] { --glow: #1c3fae; --glow-rgb: 47 98 255; --accent-text: #9db6ff; }
+[data-case="wemalo-wms"] { --glow: #a02a5b; --glow-rgb: 240 80 140; --accent-text: #ff9cc0; }
+[data-case] { --accent: var(--accent-text); --accent-soft: rgb(var(--glow-rgb) / 0.12); --icon-accent: var(--accent-text); --icon-accent-soft: var(--accent-text); --icon-accent-strong: var(--accent-text); }
+
+body { font-size: 1.0625rem; }
+main { display: block; }
+h1, h2, .summary-card--result p, .more-project-title { font-family: var(--font-title); font-weight: 400; }
+h2, h3 { text-wrap: balance; }
+section, [id] { scroll-margin-top: 130px; }
+
+/* ---------- Hero ---------- */
+.case-hero-banner {
+  padding: 110px 0 48px;
+  background:
+    linear-gradient(transparent 70%, var(--space)),
+    radial-gradient(ellipse 70% 60% at 68% 42%, var(--glow), var(--space));
+  color: #fff;
+}
+.case-hero-banner::before { content: none; }
+.case-hero-banner canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent);
+}
+.case-hero-banner .container { max-width: 1240px; padding-inline: max(4vw, 18px); }
+.case-hero-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 40px 4vw;
+  align-items: center;
+}
+.clean-hero { padding-bottom: 0; }
+.case-hero-title { font-size: clamp(1.75rem, 3.1vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 400; margin: 26px 0 20px; }
+.case-hero-lead { font-weight: 600; text-wrap: balance; font-size: 1.35rem; line-height: 1.25; margin-bottom: 14px; }
+.case-hero-subtitle { color: #fff; font-size: 1.1rem; line-height: 1.55; }
+.case-hero-tags { gap: 8px; }
+.case-hero-tags span { background: none; border: 1px solid rgb(255 255 255 / 0.45); border-radius: 99px; color: #fff; font-size: 0.92rem; padding: 4px 10px; }
+.case-hero-main > .btn-ghost {
+  padding: 11px 18px; border: 0; border-radius: 99px; background: #fff; color: var(--space);
+  font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none;
+}
+.case-hero-main > .btn-ghost:hover { background: #d5dce6; color: var(--space); }
+.case-stage { min-height: min(560px, 62vh); align-self: stretch; }
+html:not(.scene) .case-stage { display: none; }
+html:not(.scene) .case-hero-layout { grid-template-columns: minmax(0, 1fr); }
+.scene .case-hero-mockup { display: none; }
+
+.case-hero-side { grid-column: 1 / -1; order: 3; }
+.case-hero-meta, .case-hero-meta-card {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 4vw;
+  width: 100%; max-width: none; margin: 0; padding: 24px 0 0;
+  background: none; border: 0; border-top: 1px solid rgb(255 255 255 / 0.45); border-radius: 0; box-shadow: none;
+}
+.case-hero-meta-block, .case-hero-meta-card .case-hero-meta-block + .case-hero-meta-block { margin: 0; padding: 0; }
+.case-hero-meta-block h2 { color: #fff; font-family: inherit; line-height: 1.4; text-align: left; font-size: 1rem; font-weight: 700; letter-spacing: 0; text-transform: none; margin: 0 0 6px; }
+.case-hero-meta-block p, .case-hero-meta-block ul, .case-hero-meta-card li { color: #fff; font-size: 1rem; line-height: 1.5; margin: 0; padding: 0; list-style: none; }
+.case-hero-meta-block li { display: block; margin: 0; padding: 0; }
+.case-hero-meta-block li::before, .case-hero-meta-block li::marker { content: none; }
+
+/* ---------- Reading area ---------- */
+.section, .section-alt { padding: 72px 0; }
+.section-alt { border: 0; }
+.section-header { max-width: 760px; }
+.section-header h2, .exec-title { font-size: clamp(1.45rem, 2.5vw, 2.1rem); line-height: 1.15; letter-spacing: -0.03em; }
+.section-header p, .exec-lead { font-size: 1.1rem; line-height: 1.6; }
+.exec-kicker, .more-project-kicker, .summary-card h3, .case-pill-label, .token-label {
+  font-size: 0.95rem; letter-spacing: 0; text-transform: none;
+}
+.exec-kicker { padding: 0; }
+.exec-kicker::before { content: none; }
+.media-card figcaption, .case-bullets, .case-note { font-size: 1rem; line-height: 1.6; }
+
+.summary-card { border-radius: 10px; background: rgb(255 255 255 / 0.05); border: 0; }
+.summary-card h3 { font-weight: 700; color: var(--accent-text); }
+.summary-card p, .summary-card ol { font-size: 1.05rem; line-height: 1.55; }
+.summary-card--result { background: var(--glow); }
+.summary-card--result h3, .summary-card--result p { color: #fff; }
+.summary-card--result p { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.02em; }
+
+.section .btn-ghost, .section-alt .btn-ghost, .case-more > summary {
+  border-radius: 99px; border: 0; background: #fff; color: var(--space);
+  padding: 12px 18px; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+.section .btn-ghost:hover, .section-alt .btn-ghost:hover, .case-more > summary:hover { background: #d5dce6; color: var(--space); }
+
+.case-sections-nav { top: 68px; background: var(--space); }
+.case-sections-nav a { font-size: 0.95rem; }
+.case-sections-nav a.active, .case-sections-nav a.active:hover { background: #fff; color: var(--space) !important; }
+
+/* The text scrolls under the header here. */
+.site-header { background: var(--space); }
+
+/* Diagrams and tokens were exported with dark lines on a transparent ground. */
+.media-card img { background: #fff; }
+
+/* ---------- More cases ---------- */
+section:has(> .container .more-projects-grid) { background: radial-gradient(ellipse 70% 90% at 50% 100%, var(--glow), var(--space)); }
+section:has(> .container .more-projects-grid) .section-header p { color: #fff; }
+.more-project-card { background: #12161c; border: 0; border-radius: 10px; box-shadow: none; color: var(--text-main); }
+.more-project-card:hover { box-shadow: none; background: #1d232c; }
+.more-project-title { font-size: 1.1rem; line-height: 1.3; }
+.more-project-meta { font-size: 1rem; }
+.site-footer-minimal { background: var(--space); color: #fff; font-size: 0.95rem; }
+.site-footer-minimal p { margin: 0; color: #fff; }
+
+@media (max-width: 860px) {
+  .case-hero-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .case-hero-banner { padding-top: 92px; }
+  .case-stage { min-height: 0; height: 78vw; max-height: 480px; }
+  .section, .section-alt { padding: 52px 0; }
+  .decision-list { grid-template-columns: minmax(0, 1fr); }
+}
+
+.case-more { margin-block: 8px 28px; }
