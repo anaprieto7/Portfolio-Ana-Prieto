@@ -8,7 +8,7 @@
 
 body { font-size: 1.0625rem; }
 main { display: block; }
-h1, h2, .summary-card--result p, .more-project-title { font-family: var(--font-title); font-weight: 400; }
+h1, h2, .summary-card--result p, .more-project-title { font-family: inherit; font-weight: 600; }
 h2, h3 { text-wrap: balance; }
 section, [id] { scroll-margin-top: 130px; }
 
@@ -32,7 +32,7 @@ section, [id] { scroll-margin-top: 130px; }
   align-items: center;
 }
 .clean-hero { padding-bottom: 0; }
-.case-hero-title { font-size: clamp(1.75rem, 3.1vw, 2.9rem); line-height: 1.1; letter-spacing: -0.03em; font-weight: 400; margin: 26px 0 20px; }
+.case-hero-title { font-size: clamp(2.1rem, 3.7vw, 3.4rem); line-height: 1.06; letter-spacing: -0.035em; font-weight: 600; margin: 26px 0 20px; }
 .case-hero-lead { font-weight: 600; text-wrap: balance; font-size: 1.35rem; line-height: 1.25; margin-bottom: 14px; }
 .case-hero-subtitle { color: #fff; font-size: 1.1rem; line-height: 1.55; }
 .case-hero-tags { gap: 8px; }
@@ -63,7 +63,7 @@ html:not(.scene) .case-hero-layout { grid-template-columns: minmax(0, 1fr); }
 .section, .section-alt { padding: 72px 0; }
 .section-alt { border: 0; }
 .section-header { max-width: 760px; }
-.section-header h2, .exec-title { font-size: clamp(1.45rem, 2.5vw, 2.1rem); line-height: 1.15; letter-spacing: -0.03em; }
+.section-header h2, .exec-title { font-size: clamp(1.7rem, 2.9vw, 2.5rem); line-height: 1.1; letter-spacing: -0.035em; }
 .section-header p, .exec-lead { font-size: 1.1rem; line-height: 1.6; }
 .exec-kicker, .more-project-kicker, .summary-card h3, .case-pill-label, .token-label {
   font-size: 0.95rem; letter-spacing: 0; text-transform: none;
@@ -77,7 +77,7 @@ html:not(.scene) .case-hero-layout { grid-template-columns: minmax(0, 1fr); }
 .summary-card p, .summary-card ol { font-size: 1.05rem; line-height: 1.55; }
 .summary-card--result { background: var(--glow); }
 .summary-card--result h3, .summary-card--result p { color: #fff; }
-.summary-card--result p { font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; letter-spacing: -0.02em; }
+.summary-card--result p { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.28; letter-spacing: -0.025em; }
 
 .section .btn-ghost, .section-alt .btn-ghost, .case-more > summary {
   border-radius: 99px; border: 0; background: #fff; color: var(--space);
@@ -100,7 +100,7 @@ section:has(> .container .more-projects-grid) { background: radial-gradient(elli
 section:has(> .container .more-projects-grid) .section-header p { color: #fff; }
 .more-project-card { background: #12161c; border: 0; border-radius: 10px; box-shadow: none; color: var(--text-main); }
 .more-project-card:hover { box-shadow: none; background: #1d232c; }
-.more-project-title { font-size: 1.1rem; line-height: 1.3; }
+.more-project-title { font-size: 1.28rem; line-height: 1.2; letter-spacing: -0.02em; }
 .more-project-meta { font-size: 1rem; }
 .site-footer-minimal { background: var(--space); color: #fff; font-size: 0.95rem; }
 .site-footer-minimal p { margin: 0; color: #fff; }
